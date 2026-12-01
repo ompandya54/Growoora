@@ -120,67 +120,64 @@ export default function ServicesHubClient() {
       </section>
 
       {/* ============================================================== */}
-      {/* 2. STICKY FLOATING CAPSULE NAVIGATION BAR                      */}
+      {/* 2. SERVICES CATALOG & SCOPED FILTER BAR (01 TO 07)             */}
       {/* ============================================================== */}
-      <div id="catalog" className="sticky top-20 z-30 py-3 pointer-events-none">
-        <div className="max-w-[1880px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 flex justify-center">
-          <div className="pointer-events-auto flex items-center gap-1.5 overflow-x-auto max-w-full bg-white/90 backdrop-blur-md px-3 py-2 rounded-full border border-[#111817]/10 shadow-lg">
-            <button
-              type="button"
-              onClick={() => setSelectedSlug("all")}
-              className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all cursor-pointer ${
-                selectedSlug === "all"
-                  ? "bg-[#111817] text-white"
-                  : "text-[#52605D] hover:text-[#0F1D07] hover:bg-[#F4F3ED]"
-              }`}
-            >
-              All 07 Pillars
-            </button>
-
-            {servicesData.map((s) => (
+      <section id="catalog" className="scroll-mt-24 py-4 sm:py-8">
+        <div className="sticky top-20 z-30 py-3 pointer-events-none">
+          <div className="max-w-[1880px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 flex justify-center">
+            <div className="pointer-events-auto flex items-center gap-1.5 overflow-x-auto max-w-full bg-white/95 backdrop-blur-md px-3 py-2 rounded-full border border-[#111817]/10 shadow-lg">
               <button
-                key={s.slug}
                 type="button"
-                onClick={() => setSelectedSlug(s.slug)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all cursor-pointer ${
-                  selectedSlug === s.slug
-                    ? "bg-[#D8F96E] text-[#111817] shadow-xs"
+                onClick={() => setSelectedSlug("all")}
+                className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  selectedSlug === "all"
+                    ? "bg-[#111817] text-white"
                     : "text-[#52605D] hover:text-[#0F1D07] hover:bg-[#F4F3ED]"
                 }`}
               >
-                {s.id}. {s.shortTitle}
+                All 07 Pillars
               </button>
-            ))}
 
-            <span className="hidden md:inline-block w-px h-4 bg-[#111817]/15 mx-1" />
+              {servicesData.map((s) => (
+                <button
+                  key={s.slug}
+                  type="button"
+                  onClick={() => setSelectedSlug(s.slug)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    selectedSlug === s.slug
+                      ? "bg-[#D8F96E] text-[#111817] shadow-xs"
+                      : "text-[#52605D] hover:text-[#0F1D07] hover:bg-[#F4F3ED]"
+                  }`}
+                >
+                  {s.id}. {s.shortTitle}
+                </button>
+              ))}
 
-            <a
-              href="#approach"
-              className="hidden md:inline-block px-3 py-1.5 rounded-full text-xs font-mono font-semibold text-[#52605D] hover:text-[#0F1D07] whitespace-nowrap"
-            >
-              Approach
-            </a>
-            <a
-              href="#why-growoora"
-              className="hidden md:inline-block px-3 py-1.5 rounded-full text-xs font-mono font-semibold text-[#52605D] hover:text-[#0F1D07] whitespace-nowrap"
-            >
-              Why Growoora
-            </a>
-            <a
-              href="#faq"
-              className="hidden md:inline-block px-3 py-1.5 rounded-full text-xs font-mono font-semibold text-[#52605D] hover:text-[#0F1D07] whitespace-nowrap"
-            >
-              FAQ
-            </a>
+              <span className="hidden md:inline-block w-px h-4 bg-[#111817]/15 mx-1" />
+
+              <a
+                href="#approach"
+                className="hidden md:inline-block px-3 py-1.5 rounded-full text-xs font-mono font-semibold text-[#52605D] hover:text-[#0F1D07] whitespace-nowrap"
+              >
+                Approach
+              </a>
+              <a
+                href="#why-growoora"
+                className="hidden md:inline-block px-3 py-1.5 rounded-full text-xs font-mono font-semibold text-[#52605D] hover:text-[#0F1D07] whitespace-nowrap"
+              >
+                Why Growoora
+              </a>
+              <a
+                href="#faq"
+                className="hidden md:inline-block px-3 py-1.5 rounded-full text-xs font-mono font-semibold text-[#52605D] hover:text-[#0F1D07] whitespace-nowrap"
+              >
+                FAQ
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* ============================================================== */}
-      {/* 3. SERVICES CATALOG SHOWCASE (01 TO 07)                        */}
-      {/* ============================================================== */}
-      <section className="py-8 sm:py-12">
-        <div className="max-w-[1880px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 space-y-10 sm:space-y-14">
+        <div className="max-w-[1880px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 space-y-10 sm:space-y-14 mt-4 sm:mt-6">
           {visibleServices.map((service, idx) => (
             <ServicePillarShowcase
               key={service.slug}

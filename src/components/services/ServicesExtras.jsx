@@ -9,13 +9,31 @@ import {
 } from "@/data/services";
 import {
   ArrowRight,
+  CheckCircle2,
+  Code2,
+  Compass,
   Globe,
   Mail,
+  Map as MapIcon,
   Minus,
+  Palette,
   Phone,
   Plus,
+  Rocket,
+  ShieldCheck,
   Sparkles,
+  TrendingUp,
 } from "lucide-react";
+
+const approachMeta = {
+  "01": { tag: "DISCOVERY", Icon: Compass },
+  "02": { tag: "ROADMAP", Icon: MapIcon },
+  "03": { tag: "ARCHITECTURE", Icon: Palette },
+  "04": { tag: "ENGINEERING", Icon: Code2 },
+  "05": { tag: "QUALITY & QA", Icon: ShieldCheck },
+  "06": { tag: "DEPLOYMENT", Icon: Rocket },
+  "07": { tag: "EVOLUTION", Icon: TrendingUp },
+};
 
 export function ApproachSectionBlock() {
   const [activeStep, setActiveStep] = useState("01");
@@ -23,89 +41,175 @@ export function ApproachSectionBlock() {
   return (
     <section
       id="approach"
-      className="scroll-mt-36 rounded-[28px] sm:rounded-[38px] md:rounded-[44px] bg-[#A282E8] text-white p-6 sm:p-10 lg:p-16 shadow-xl overflow-hidden"
+      className="scroll-mt-28 rounded-[28px] sm:rounded-[38px] md:rounded-[44px] bg-[#A282E8] text-white p-6 sm:p-10 lg:p-14 shadow-xl overflow-hidden"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/25">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
               {ourApproach.eyebrow}
             </span>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.03]">
               {ourApproach.headline}
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-md">
+          <p className="text-sm sm:text-base text-white/95 leading-relaxed max-w-md">
             {ourApproach.intro}
           </p>
         </div>
 
-        {/* 7 Steps Architectural Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-10">
-          {ourApproach.steps.map((step) => {
+        {/* Connected Pipeline Step Strip */}
+        <div className="flex items-center gap-2 overflow-x-auto py-5 border-b border-white/20">
+          {ourApproach.steps.map((step, idx) => {
             const isSelected = activeStep === step.number;
+            return (
+              <React.Fragment key={step.number}>
+                <button
+                  type="button"
+                  onClick={() => setActiveStep(step.number)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                    isSelected
+                      ? "bg-[#F4F3ED] text-[#0F1D07] shadow-md"
+                      : "bg-white/15 hover:bg-white/25 text-white border border-white/20"
+                  }`}
+                >
+                  <span className={isSelected ? "text-[#7B59CE]" : "text-white/80"}>
+                    {step.number}
+                  </span>
+                  <span>{step.title}</span>
+                </button>
+                {idx < ourApproach.steps.length - 1 && (
+                  <span className="text-white/50 text-xs font-mono shrink-0">→</span>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+
+        {/* 7 Steps Architectural Grid + Evolution Card */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-8">
+          {ourApproach.steps.map((step, idx) => {
+            const isSelected = activeStep === step.number;
+            const meta = approachMeta[step.number] || {
+              tag: "PHASE",
+              Icon: Sparkles,
+            };
+            const StepIcon = meta.Icon;
+            const nextStep = ourApproach.steps[idx + 1];
+
             return (
               <div
                 key={step.number}
                 onMouseEnter={() => setActiveStep(step.number)}
                 onClick={() => setActiveStep(step.number)}
-                className={`rounded-[24px] p-6 transition-all duration-300 cursor-pointer border flex flex-col justify-between min-h-[210px] ${
+                className={`rounded-[24px] p-6 transition-all duration-300 cursor-pointer border flex flex-col justify-between gap-5 ${
                   isSelected
                     ? "bg-[#F4F3ED] text-[#0F1D07] border-white shadow-[0_20px_45px_-12px_rgba(32,16,66,0.3)] -translate-y-1"
-                    : "bg-white/15 hover:bg-white/25 text-white border-white/25 backdrop-blur-xs"
+                    : "bg-white/16 hover:bg-white/24 text-white border-white/25 backdrop-blur-xs"
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`text-2xl font-mono font-extrabold ${
-                      isSelected ? "text-[#7B59CE]" : "text-white"
-                    }`}
-                  >
-                    {step.number}
-                  </span>
-                  <span
-                    className={`w-2.5 h-2.5 rounded-full ${
-                      isSelected ? "bg-[#20A85A]" : "bg-white/50"
-                    }`}
-                  />
+                <div className="space-y-4">
+                  {/* Top Row: Number + Phase Badge + Icon */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`text-xl font-mono font-extrabold ${
+                          isSelected ? "text-[#7B59CE]" : "text-white"
+                        }`}
+                      >
+                        {step.number}
+                      </span>
+                      <span
+                        className={`text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full ${
+                          isSelected
+                            ? "bg-[#7B59CE]/12 text-[#7B59CE]"
+                            : "bg-white/15 text-white/90"
+                        }`}
+                      >
+                        {meta.tag}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                        isSelected
+                          ? "bg-[#7B59CE] text-white"
+                          : "bg-white/15 text-white"
+                      }`}
+                    >
+                      <StepIcon className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  {/* Title & Description */}
+                  <div>
+                    <h3
+                      className={`text-xl font-bold tracking-tight mb-2 ${
+                        isSelected ? "text-[#0F1D07]" : "text-white"
+                      }`}
+                    >
+                      {step.number}. {step.title}
+                    </h3>
+                    <p
+                      className={`text-xs sm:text-sm leading-relaxed ${
+                        isSelected ? "text-[#52605D]" : "text-white/90"
+                      }`}
+                    >
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="pt-6">
-                  <h3
-                    className={`text-xl font-bold tracking-tight mb-2 ${
-                      isSelected ? "text-[#0F1D07]" : "text-white"
-                    }`}
-                  >
-                    {step.number}. {step.title}
-                  </h3>
-                  <p
-                    className={`text-xs sm:text-sm leading-relaxed ${
-                      isSelected ? "text-[#52605D]" : "text-white/90"
-                    }`}
-                  >
-                    {step.description}
-                  </p>
+
+                {/* Bottom Step Progression */}
+                <div
+                  className={`pt-3 border-t flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider ${
+                    isSelected
+                      ? "border-[#111817]/10 text-[#52605D]"
+                      : "border-white/20 text-white/75"
+                  }`}
+                >
+                  <span>STEP {step.number} / 07</span>
+                  <span>
+                    {nextStep ? `NEXT: ${nextStep.title}` : "ONGOING GROWTH"}
+                  </span>
                 </div>
               </div>
             );
           })}
 
-          {/* 8th Grid Cell: Editorial Summary Card */}
-          <div className="rounded-[24px] p-6 bg-white text-[#0F1D07] border border-white shadow-xl flex flex-col justify-between min-h-[210px]">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#7B59CE] font-bold">
-              CONTINUOUS EVOLUTION
-            </span>
-            <div>
-              <p className="font-serif italic text-xl text-[#0F1D07] leading-snug mb-4">
+          {/* 8th Grid Cell: Rich Editorial Summary Card */}
+          <div className="rounded-[24px] p-6 bg-white text-[#0F1D07] border border-white shadow-xl flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#7B59CE] font-bold bg-[#7B59CE]/10 px-2.5 py-1 rounded-full">
+                CONTINUOUS EVOLUTION
+              </span>
+              <p className="font-serif italic text-2xl text-[#0F1D07] leading-snug">
                 Start. Develop. Evolve.
               </p>
-              <a
-                href="#contact"
-                className="w-full bg-[#111817] hover:bg-[#7B59CE] text-white font-bold text-xs px-4 py-2.5 rounded-full flex items-center justify-between transition-colors shadow-sm"
-              >
-                <span>Start Step 01</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+              <ul className="space-y-1.5 pt-1">
+                {[
+                  "Clear scope & practical roadmap",
+                  "Structured engineering & QA",
+                  "Post-launch optimization",
+                ].map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-center gap-2 text-xs text-[#52605D] font-medium"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#20A85A] shrink-0" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            <a
+              href="#contact"
+              className="w-full bg-[#111817] hover:bg-[#7B59CE] text-white font-bold text-xs px-4 py-3 rounded-full flex items-center justify-between transition-colors shadow-sm"
+            >
+              <span>Start Step 01</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </div>
