@@ -30,18 +30,29 @@ export default function FinalCTASection() {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <MagneticButton
-            href="mailto:hello@growoora.com"
+            href="mailto:growoora.info@gmail.com"
             variant="primary"
             dataCursor="TALK NOW"
             className="text-lg px-9 py-4"
           >
             Start a Conversation
           </MagneticButton>
+          <MagneticButton
+            href="tel:+917016653952"
+            variant="secondary"
+            dataCursor="CALL NOW"
+            className="text-lg px-8 py-4"
+          >
+            +91 7016653952
+          </MagneticButton>
         </div>
 
         {/* Email Badge */}
         <p className="text-xs font-mono text-[#52605D] mt-8">
-          Or send us a direct message at <a href="mailto:hello@growoora.com" className="text-[#20A85A] font-bold underline hover:text-[#111817]">hello@growoora.com</a>
+          Or send us a direct message at{" "}
+          <a href="mailto:growoora.info@gmail.com" className="text-[#20A85A] font-bold underline hover:text-[#111817]">
+            growoora.info@gmail.com
+          </a>
         </p>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import GrowooraLogo from "./GrowooraLogo";
 
 export default function Footer() {
@@ -14,10 +15,10 @@ export default function Footer() {
           <div className="md:col-span-5 flex flex-col items-start gap-4">
             <GrowooraLogo className="w-10 h-10" textClassName="text-2xl font-extrabold text-white" />
             <p className="text-[#8FE63B] font-mono text-sm tracking-wide font-bold">
-              Build. Market. Grow.
+              Start. Develop. Evolve.
             </p>
             <p className="text-xs text-zinc-400 max-w-sm leading-relaxed">
-              Growoora is a modern creative technology studio founded by developers and growth engineers dedicated to building high-performance 3D web products.
+              From concept to creation, development to growth — Growoora helps businesses build, improve and grow through software, web, mobile apps, UI/UX, AI, cloud &amp; digital marketing.
             </p>
           </div>
 
@@ -26,21 +27,21 @@ export default function Footer() {
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8FE63B]">
               NAVIGATION
             </span>
-            <a href="#services" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+            <Link href="/services" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
               Services
-            </a>
-            <a href="#engine" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+            </Link>
+            <Link href="/#engine" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
               Growth Engine
-            </a>
-            <a href="#work" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+            </Link>
+            <Link href="/#work" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
               Work / Case Studies
-            </a>
-            <a href="#process" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+            </Link>
+            <Link href="/#process" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
               Process
-            </a>
-            <a href="#about" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+            </Link>
+            <Link href="/#about" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
               About Us
-            </a>
+            </Link>
           </div>
 
           {/* Socials & Contact */}
@@ -48,21 +49,21 @@ export default function Footer() {
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8FE63B]">
               CONNECT
             </span>
+            <a href="https://growoora.info" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+              growoora.info →
+            </a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
               Instagram →
             </a>
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
               LinkedIn →
             </a>
-            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              Behance →
-            </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              GitHub →
-            </a>
-            <div className="pt-2">
-              <a href="mailto:hello@growoora.com" className="text-sm font-bold text-[#8FE63B] hover:underline">
-                hello@growoora.com
+            <div className="pt-2 flex flex-col gap-1.5">
+              <a href="mailto:growoora.info@gmail.com" className="text-sm font-bold text-[#8FE63B] hover:underline">
+                growoora.info@gmail.com
+              </a>
+              <a href="tel:+917016653952" className="text-sm font-mono text-zinc-300 hover:text-[#8FE63B] transition-colors">
+                +91 7016653952
               </a>
             </div>
           </div>
@@ -73,7 +74,7 @@ export default function Footer() {
           <p>© {currentYear} GROWOORA STUDIO. ALL RIGHTS RESERVED.</p>
           <p className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#8FE63B]" />
-            HIGH PERFORMANCE 3D AGENCY
+            GROWOORA — START. DEVELOP. EVOLVE.
           </p>
         </div>
       </div>

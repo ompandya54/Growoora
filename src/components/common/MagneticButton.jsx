@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 
 export default function MagneticButton({ 
   children, 
@@ -54,7 +55,15 @@ export default function MagneticButton({
     </span>
   );
 
-  if (href && href.startsWith("#")) {
+  if (href && href.startsWith("/")) {
+    return (
+      <Link href={href} className="inline-block">
+        {content}
+      </Link>
+    );
+  }
+
+  if (href && href !== "#") {
     return (
       <a href={href} className="inline-block">
         {content}

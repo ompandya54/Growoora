@@ -35,6 +35,104 @@ export default function Service3DVisual({ type, isHovered }) {
 
   const renderVisual = () => {
     switch (type) {
+      case "software":
+        // 3D Modular System Core & Interconnected Architecture Blocks
+        return (
+          <group ref={groupRef}>
+            {/* Core Central Hub */}
+            <RoundedBox args={[1.25, 1.25, 1.25]} radius={0.14} smoothness={4}>
+              <meshStandardMaterial color="#101A17" metalness={0.85} roughness={0.2} />
+            </RoundedBox>
+            <mesh scale={[1.3, 1.3, 1.3]}>
+              <boxGeometry args={[1, 1, 1]} />
+              <meshStandardMaterial color="#8FE63B" wireframe emissive="#8FE63B" emissiveIntensity={0.85} />
+            </mesh>
+            {/* Satellite Connected Nodes (ERP / CRM / SaaS / API) */}
+            <RoundedBox position={[1.15, 0.55, 0.25]} args={[0.42, 0.42, 0.42]} radius={0.08} smoothness={3}>
+              <meshStandardMaterial color="#8FE63B" emissive="#8FE63B" emissiveIntensity={0.9} />
+            </RoundedBox>
+            <RoundedBox position={[-1.15, -0.45, 0.35]} args={[0.42, 0.42, 0.42]} radius={0.08} smoothness={3}>
+              <meshStandardMaterial color="#20A85A" emissive="#20A85A" emissiveIntensity={0.8} />
+            </RoundedBox>
+            <group ref={orbitRef}>
+              <mesh rotation={[Math.PI / 4, Math.PI / 5, 0]}>
+                <torusGeometry args={[1.65, 0.025, 16, 64]} />
+                <meshStandardMaterial color="#8FE63B" emissive="#8FE63B" emissiveIntensity={1.1} />
+              </mesh>
+            </group>
+          </group>
+        );
+
+      case "ai":
+        // 3D Neural Core Sphere & Synaptic Orbital Rings
+        return (
+          <group ref={groupRef}>
+            <mesh>
+              <icosahedronGeometry args={[0.92, 1]} />
+              <meshPhysicalMaterial
+                color="#8FE63B"
+                emissive="#20A85A"
+                emissiveIntensity={0.7}
+                roughness={0.15}
+                metalness={0.4}
+                wireframe
+              />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[0.56, 32, 32]} />
+              <meshStandardMaterial color="#0D1412" metalness={0.9} roughness={0.15} />
+            </mesh>
+            <group ref={orbitRef}>
+              <mesh rotation={[Math.PI / 3, 0, 0]}>
+                <torusGeometry args={[1.45, 0.03, 16, 64]} />
+                <meshStandardMaterial color="#8FE63B" emissive="#8FE63B" emissiveIntensity={1.3} />
+              </mesh>
+              <mesh position={[1.45, 0, 0]}>
+                <sphereGeometry args={[0.09, 16, 16]} />
+                <meshStandardMaterial color="#FFFFFF" emissive="#8FE63B" emissiveIntensity={1.6} />
+              </mesh>
+            </group>
+            <group ref={ringRef2}>
+              <mesh rotation={[-Math.PI / 3, Math.PI / 4, 0]}>
+                <torusGeometry args={[1.22, 0.02, 16, 64]} />
+                <meshStandardMaterial color="#A282E8" emissive="#A282E8" emissiveIntensity={1.0} />
+              </mesh>
+            </group>
+          </group>
+        );
+
+      case "cloud":
+        // 3D Stacked Cloud Infrastructure & Container Pods
+        return (
+          <group ref={groupRef} rotation={[0.25, -0.35, 0]}>
+            {[-0.55, 0, 0.55].map((yPos, idx) => (
+              <group key={yPos} position={[0, yPos, 0]}>
+                <RoundedBox args={[1.95 - idx * 0.2, 0.3, 1.35 - idx * 0.12]} radius={0.08} smoothness={4}>
+                  <meshStandardMaterial
+                    color={idx === 2 ? "#1A2B25" : "#0E1815"}
+                    metalness={0.8}
+                    roughness={0.22}
+                  />
+                </RoundedBox>
+                <mesh position={[0.72 - idx * 0.08, 0, 0.69 - idx * 0.06]}>
+                  <sphereGeometry args={[0.05, 16, 16]} />
+                  <meshStandardMaterial
+                    color={idx === 2 ? "#D8F96E" : "#8FE63B"}
+                    emissive="#8FE63B"
+                    emissiveIntensity={1.5}
+                  />
+                </mesh>
+              </group>
+            ))}
+            <group ref={orbitRef}>
+              <mesh rotation={[Math.PI / 2.2, 0, 0]}>
+                <torusGeometry args={[1.65, 0.025, 16, 64]} />
+                <meshStandardMaterial color="#8FE63B" emissive="#8FE63B" emissiveIntensity={1.1} />
+              </mesh>
+            </group>
+          </group>
+        );
+
       case "web":
         // 3D Cyber Browser & Dev Terminal with floating code cards and orbital ring
         return (
