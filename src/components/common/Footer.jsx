@@ -134,7 +134,7 @@ export default function Footer() {
             <Link href="/#process" className="text-white/80 hover:text-[#F5D029] transition-colors">
               Process
             </Link>
-            <Link href="/#about" className="text-white/80 hover:text-[#F5D029] transition-colors">
+            <Link href="/about" className="text-white/80 hover:text-[#F5D029] transition-colors">
               About
             </Link>
           </div>

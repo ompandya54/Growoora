@@ -117,10 +117,10 @@ export default function HomeStudioAboutSection() {
               </a>
 
               <Link
-                href="/services"
+                href="/about"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-black/5 text-[#111111] border border-black/10 text-xs sm:text-sm font-semibold shadow-2xs transition-all"
               >
-                <span>Explore all services</span>
+                <span>More about Growoora</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

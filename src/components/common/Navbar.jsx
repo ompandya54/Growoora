@@ -24,11 +24,12 @@ export default function Navbar() {
     { name: "Services", href: "/services" },
     { name: "Work", href: "/#work" },
     { name: "Process", href: "/#process" },
-    { name: "About", href: "/#about" },
+    { name: "About", href: "/about" },
     { name: "Contact", href: "/#contact" },
   ];
 
   const isServicesActive = pathname?.startsWith("/services");
+  const isAboutActive = pathname?.startsWith("/about");
   const isHomeActive = pathname === "/";
 
   return (
@@ -54,7 +55,8 @@ export default function Navbar() {
             {navLinks.map((link) => {
               const active =
                 (link.href === "/" && isHomeActive) ||
-                (link.href === "/services" && isServicesActive);
+                (link.href === "/services" && isServicesActive) ||
+                (link.href === "/about" && isAboutActive);
 
               return (
                 <Link
