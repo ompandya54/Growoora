@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body 
-        className="min-h-full flex flex-col font-sans bg-[#F8FAF7] text-[#111817] selection:bg-[#8FE63B] selection:text-[#111817]"
+        className="min-h-full flex flex-col font-sans bg-[#F4F4F0] text-[#111111] selection:bg-[#F5D029] selection:text-[#111111]"
         suppressHydrationWarning
       >
         <CustomCursor />

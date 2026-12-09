@@ -4,77 +4,57 @@ import React, { useEffect, useState } from "react";
 import GrowooraLogo from "./GrowooraLogo";
 
 export default function LoadingScreen({ onComplete }) {
-  const [phase, setPhase] = useState("draw"); // 'draw' | 'reveal' | 'exit'
-  const [hidden, setHidden] = useState(false);
+  const [phase, setPhase] = useState("spin"); // 'spin' | 'curtain' | 'done'
 
   useEffect(() => {
-    // Phase 1: Draw leaf & G (500ms)
-    const timer1 = setTimeout(() => {
-      setPhase("reveal");
-    }, 450);
+    const t1 = setTimeout(() => {
+      setPhase("curtain");
+    }, 650);
 
-    // Phase 2: Exit wipe transition (1200ms)
-    const timer2 = setTimeout(() => {
-      setPhase("exit");
-    }, 1200);
-
-    // Phase 3: Unmount loading screen (1600ms)
-    const timer3 = setTimeout(() => {
-      setHidden(true);
+    const t2 = setTimeout(() => {
+      setPhase("done");
       if (onComplete) onComplete();
-    }, 1600);
+    }, 1550);
 
     return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
+      clearTimeout(t1);
+      clearTimeout(t2);
     };
   }, [onComplete]);
 
-  if (hidden) return null;
+  if (phase === "done") return null;
+
+  const columns = [0, 1, 2, 3, 4, 5];
 
   return (
-    <div
-      className={`fixed inset-0 z-[10000] flex items-center justify-center bg-[#F8FAF7] transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        phase === "exit" ? "-translate-y-full" : "translate-y-0"
-      }`}
-    >
-      <div className="flex flex-col items-center gap-4 text-center px-4">
-        {/* Animated Brand Logo Mark */}
-        <div className="w-16 h-16 sm:w-20 sm:h-20">
-          <GrowooraLogo
-            className="w-full h-full"
-            showText={false}
-            animated={true}
-          />
-        </div>
-
-        {/* Brand Text Reveal */}
-        <div className="overflow-hidden">
-          <h1
-            className={`text-2xl sm:text-3xl font-extrabold tracking-[0.2em] text-[#111817] transition-all duration-500 ease-out transform ${
-              phase !== "draw" ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-            }`}
-          >
-            GROWOORA
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#8FE63B] ml-1 shadow-[0_0_12px_#8FE63B]" />
-          </h1>
-        </div>
-
-        {/* Subtitle tag */}
-        <p className="text-xs font-mono tracking-widest text-[#52605D] uppercase mt-1 opacity-75">
-          DIGITAL GROWTH STUDIO
-        </p>
-
-        {/* Progress indicator line */}
-        <div className="w-36 h-0.5 bg-[#E5E9E2] rounded-full overflow-hidden mt-4">
+    <div className="fixed inset-0 z-[10000] pointer-events-none overflow-hidden">
+      {/* 6 Stepped Vertical Black Curtains */}
+      <div className="absolute inset-0 grid grid-cols-6">
+        {columns.map((col) => (
           <div
-            className="h-full bg-gradient-to-r from-[#8FE63B] to-[#20A85A] transition-all duration-1000 ease-out"
+            key={col}
+            className="h-full bg-[#0D0E0E] rounded-b-[28px] sm:rounded-b-[40px] transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] will-change-transform"
             style={{
-              width: phase === "draw" ? "30%" : phase === "reveal" ? "85%" : "100%",
+              transform:
+                phase === "curtain" ? "translateY(-110%)" : "translateY(0%)",
+              transitionDelay: `${col * 65}ms`,
             }}
           />
+        ))}
+      </div>
+
+      {/* Centered Rotating Geometric Emblem */}
+      <div
+        className={`absolute inset-0 flex flex-col items-center justify-center transition-all duration-300 ${
+          phase === "curtain" ? "opacity-0 scale-90" : "opacity-100 scale-100"
+        }`}
+      >
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center p-3 animate-spin-slow">
+          <GrowooraLogo className="w-full h-full" showText={false} strokeColor="#FFFFFF" />
         </div>
+        <span className="mt-4 text-[11px] font-mono tracking-[0.3em] uppercase text-white/60">
+          GROWOORA
+        </span>
       </div>
     </div>
   );

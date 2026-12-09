@@ -3,80 +3,222 @@
 import React from "react";
 import Link from "next/link";
 import GrowooraLogo from "./GrowooraLogo";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
+// 5x7 dot-matrix bitmap font for lowercase "growoora" (Matching Video 01:07 - 01:10)
+const DOT_LETTERS = {
+  g: [
+    "01110",
+    "10001",
+    "10001",
+    "01111",
+    "00001",
+    "10001",
+    "01110",
+  ],
+  r: [
+    "00000",
+    "10110",
+    "11001",
+    "10000",
+    "10000",
+    "10000",
+    "10000",
+  ],
+  o: [
+    "00000",
+    "01110",
+    "10001",
+    "10001",
+    "10001",
+    "10001",
+    "01110",
+  ],
+  w: [
+    "00000",
+    "10001",
+    "10001",
+    "10101",
+    "10101",
+    "11011",
+    "10001",
+  ],
+  a: [
+    "00000",
+    "01110",
+    "00001",
+    "01111",
+    "10001",
+    "10011",
+    "01101",
+  ],
+};
+
+function DotMatrixWordmark() {
+  const word = "growoora".split("");
 
   return (
-    <footer className="bg-[#111817] text-white py-16 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/10">
-          {/* Left Brand Identity */}
-          <div className="md:col-span-5 flex flex-col items-start gap-4">
-            <GrowooraLogo className="w-10 h-10" textClassName="text-2xl font-extrabold text-white" />
-            <p className="text-[#8FE63B] font-mono text-sm tracking-wide font-bold">
-              Start. Develop. Evolve.
+    <div
+      aria-label="growoora"
+      className="relative w-full pt-8 pb-4 select-none overflow-hidden group"
+    >
+      {/* Ambient Emerald/Lime Glow Behind Dot Matrix */}
+      <div className="pointer-events-none absolute left-1/3 top-1/2 -translate-y-1/2 w-64 h-40 rounded-full bg-[#8FE63B]/20 blur-[70px] opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
+
+      <div className="grid grid-cols-8 gap-2 sm:gap-4 lg:gap-6 items-end w-full">
+        {word.map((char, charIdx) => {
+          const matrix = DOT_LETTERS[char];
+          return (
+            <div key={`${char}-${charIdx}`} className="grid grid-cols-5 gap-[2px] sm:gap-1">
+              {matrix.flatMap((row, rIdx) =>
+                row.split("").map((cell, cIdx) => (
+                  <span
+                    key={`${rIdx}-${cIdx}`}
+                    className={`aspect-square rounded-[2px] sm:rounded-[3px] transition-colors duration-500 ${
+                      cell === "1"
+                        ? charIdx === 2 || charIdx === 3
+                          ? "bg-white/90 group-hover:bg-[#8FE63B]"
+                          : "bg-white/85 group-hover:bg-white"
+                        : "bg-transparent"
+                    }`}
+                  />
+                ))
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <footer className="bg-[#0D0E0E] text-white pt-16 pb-8 border-t border-white/10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Top 4-Column Editorial Grid (Matching Video 01:07 - 01:10) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          {/* Col 1: Brand Tag */}
+          <div className="lg:col-span-4 space-y-3">
+            <GrowooraLogo
+              className="w-8 h-8"
+              showText={false}
+              strokeColor="#FFFFFF"
+            />
+            <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-white">
+              GROWOORA — DIGITAL PRODUCT STUDIO
             </p>
-            <p className="text-xs text-zinc-400 max-w-sm leading-relaxed">
-              From concept to creation, development to growth — Growoora helps businesses build, improve and grow through software, web, mobile apps, UI/UX, AI, cloud &amp; digital marketing.
+            <p className="text-[10px] font-mono uppercase tracking-widest text-white/45">
+              IDEA • DESIGN • BUILD • LAUNCH
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8FE63B]">
-              NAVIGATION
+          {/* Col 2: Menu */}
+          <div className="lg:col-span-2 flex flex-col gap-2.5 text-xs">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1">
+              MENU
             </span>
-            <Link href="/services" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+            <Link href="/" className="text-white/80 hover:text-[#F5D029] transition-colors">
+              Home
+            </Link>
+            <Link href="/services" className="text-white/80 hover:text-[#F5D029] transition-colors">
               Services
             </Link>
-            <Link href="/#engine" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              Growth Engine
+            <Link href="/#work" className="text-white/80 hover:text-[#F5D029] transition-colors">
+              Work
             </Link>
-            <Link href="/#work" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              Work / Case Studies
-            </Link>
-            <Link href="/#process" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
+            <Link href="/#process" className="text-white/80 hover:text-[#F5D029] transition-colors">
               Process
             </Link>
-            <Link href="/#about" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              About Us
+            <Link href="/#about" className="text-white/80 hover:text-[#F5D029] transition-colors">
+              About
             </Link>
           </div>
 
-          {/* Socials & Contact */}
-          <div className="md:col-span-4 flex flex-col gap-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8FE63B]">
+          {/* Col 3: Connect */}
+          <div className="lg:col-span-2 flex flex-col gap-2.5 text-xs">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1">
               CONNECT
             </span>
-            <a href="https://growoora.info" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              growoora.info →
+            <a
+              href="https://growoora.info"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-[#F5D029] transition-colors"
+            >
+              growoora.info ↗
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              Instagram →
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-[#F5D029] transition-colors"
+            >
+              Instagram ↗
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-300 hover:text-[#8FE63B] transition-colors">
-              LinkedIn →
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-[#F5D029] transition-colors"
+            >
+              LinkedIn ↗
             </a>
-            <div className="pt-2 flex flex-col gap-1.5">
-              <a href="mailto:growoora.info@gmail.com" className="text-sm font-bold text-[#8FE63B] hover:underline">
-                growoora.info@gmail.com
-              </a>
-              <a href="tel:+917016653952" className="text-sm font-mono text-zinc-300 hover:text-[#8FE63B] transition-colors">
-                +91 7016653952
-              </a>
-            </div>
+            <a
+              href="tel:+917016653952"
+              className="text-white/80 hover:text-[#F5D029] transition-colors"
+            >
+              Phone ↗
+            </a>
+          </div>
+
+          {/* Col 4: Direct Contact + Yellow Pill CTA */}
+          <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-3">
+            <a
+              href="mailto:growoora.info@gmail.com"
+              className="text-sm sm:text-base font-bold text-[#F5D029] hover:underline"
+            >
+              growoora.info@gmail.com
+            </a>
+            <a
+              href="tel:+917016653952"
+              className="text-xs font-mono text-white/75 hover:text-white transition-colors"
+            >
+              +91 7016653952
+            </a>
+            <a
+              href="#contact"
+              className="mt-1 group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs font-bold transition-all"
+            >
+              <span>Book a free call</span>
+              <span className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </a>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 font-mono gap-4">
-          <p>© {currentYear} GROWOORA STUDIO. ALL RIGHTS RESERVED.</p>
-          <p className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#8FE63B]" />
-            GROWOORA — START. DEVELOP. EVOLVE.
-          </p>
+        {/* Middle Utility Bar */}
+        <div className="py-5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-white/45 border-b border-white/10">
+          <Link href="/printigo/privacy-policy" className="hover:text-white transition-colors">
+            PRIVACY POLICY • TERMS
+          </Link>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 hover:text-[#F5D029] transition-colors cursor-pointer"
+          >
+            <span>BACK TO TOP</span>
+            <ArrowUp className="w-3 h-3" />
+          </button>
         </div>
+
+        {/* Massive Dot-Matrix Pixel Wordmark */}
+        <DotMatrixWordmark />
       </div>
     </footer>
   );

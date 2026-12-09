@@ -6,6 +6,7 @@ export default function GrowooraLogo({
   className = "w-9 h-9", 
   showText = true, 
   textClassName = "text-xl font-extrabold tracking-tight text-[#111817]",
+  strokeColor = "#111817",
   animated = false 
 }) {
   return (
@@ -24,7 +25,7 @@ export default function GrowooraLogo({
           {/* Stylized "G" Body */}
           <path
             d="M 68 32 C 60 22 42 20 28 32 C 14 44 14 66 28 78 C 42 90 64 88 74 76 C 80 68 82 58 82 52 H 48"
-            stroke="#111817"
+            stroke={strokeColor}
             strokeWidth="11"
             strokeLinecap="round"
             strokeLinejoin="round"

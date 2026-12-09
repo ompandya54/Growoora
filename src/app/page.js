@@ -3,16 +3,15 @@
 import React, { useState, useEffect } from "react";
 import LoadingScreen from "@/components/common/LoadingScreen";
 import Navbar from "@/components/common/Navbar";
-import HeroShowreelSection from "@/components/sections/HeroShowreelSection";
-import FeaturedWorkSection from "@/components/sections/FeaturedWorkSection";
-import ServicesSection from "@/components/sections/ServicesSection";
-import GrowthEngineSection from "@/components/sections/GrowthEngineSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import ProcessSection from "@/components/sections/ProcessSection";
-import AboutSection from "@/components/sections/AboutSection";
-import EcosystemSection from "@/components/sections/EcosystemSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import FinalCTASection from "@/components/sections/FinalCTASection";
+import HomeHeroSection from "@/components/home/HomeHeroSection";
+import HomeWorkFolderSection from "@/components/home/HomeWorkFolderSection";
+import HomeServicesRowSection from "@/components/home/HomeServicesRowSection";
+import HomeProcessJourneySection from "@/components/home/HomeProcessJourneySection";
+import HomeStudioAboutSection from "@/components/home/HomeStudioAboutSection";
+import HomeTestimonialsCard from "@/components/home/HomeTestimonialsCard";
+import HomePostLaunchSection from "@/components/home/HomePostLaunchSection";
+import HomeFaqSplitSection from "@/components/home/HomeFaqSplitSection";
+import HomeFinalCtaSection from "@/components/home/HomeFinalCtaSection";
 import Footer from "@/components/common/Footer";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -30,7 +29,7 @@ export default function Home() {
     if (!loadingComplete) return;
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.5,
@@ -58,27 +57,23 @@ export default function Home() {
 
   return (
     <>
-      {/* Brand Loading Overlay */}
       <LoadingScreen onComplete={() => setLoadingComplete(true)} />
 
-      {/* Main Agency Experience */}
-      <div className="relative flex flex-col min-h-screen bg-[#F4F3ED]">
+      <div className="relative flex flex-col min-h-screen bg-[#F4F4F0]">
         <Navbar />
         <main className="flex-1">
-          <HeroShowreelSection />
-          <FeaturedWorkSection />
-          <ServicesSection />
-          <GrowthEngineSection />
-          <ProjectsSection />
-          <ProcessSection />
-          <AboutSection />
-          <EcosystemSection />
-          <TestimonialsSection />
-          <FinalCTASection />
+          <HomeHeroSection ready={loadingComplete} />
+          <HomeWorkFolderSection />
+          <HomeServicesRowSection />
+          <HomeProcessJourneySection />
+          <HomeStudioAboutSection />
+          <HomeTestimonialsCard />
+          <HomePostLaunchSection />
+          <HomeFaqSplitSection />
+          <HomeFinalCtaSection />
         </main>
         <Footer />
       </div>
     </>
   );
 }
-

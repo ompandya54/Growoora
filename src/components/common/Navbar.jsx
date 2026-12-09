@@ -4,8 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import GrowooraLogo from "./GrowooraLogo";
-import MagneticButton from "./MagneticButton";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Globe, Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -14,14 +13,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 24);
     };
-
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -31,86 +25,109 @@ export default function Navbar() {
     { name: "Work", href: "/#work" },
     { name: "Process", href: "/#process" },
     { name: "About", href: "/#about" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   const isServicesActive = pathname?.startsWith("/services");
   const isHomeActive = pathname === "/";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 py-4 sm:py-5 transition-all duration-300 pointer-events-none">
-      <div className="w-full max-w-[1880px] mx-auto px-6 sm:px-10 md:px-12 lg:px-16 xl:px-20 flex items-center justify-between">
-        {/* Left: Brand Logo */}
-        <Link
-          href="/"
-          className="pointer-events-auto focus:outline-none bg-white/80 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/60 shadow-xs hover:scale-105 transition-all flex items-center gap-2"
+    <header className="fixed top-0 left-0 right-0 z-50 pt-4 sm:pt-5 px-4 transition-all duration-300 pointer-events-none">
+      {/* Centered Floating Capsule Navbar (Matching Video 00:02+) */}
+      <div className="max-w-fit mx-auto pointer-events-auto">
+        <div
+          className={`flex items-center gap-2 sm:gap-3 rounded-full bg-white/92 backdrop-blur-xl border border-black/10 px-2 py-1.5 transition-shadow duration-300 ${
+            scrolled ? "shadow-[0_12px_32px_rgba(0,0,0,0.12)]" : "shadow-[0_6px_20px_rgba(0,0,0,0.06)]"
+          }`}
         >
-          <GrowooraLogo className="w-6 h-6 sm:w-7 sm:h-7" />
-        </Link>
+          {/* Left Circular Brand Badge */}
+          <Link
+            href="/"
+            aria-label="Growoora Home"
+            className="w-9 h-9 rounded-full bg-[#111111] flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
+          >
+            <GrowooraLogo className="w-5 h-5" showText={false} strokeColor="#FFFFFF" />
+          </Link>
 
-        {/* Center: Desktop Nav Links (Humaan Floating Capsule) */}
-        <nav className="pointer-events-auto hidden md:flex items-center gap-7 bg-white/85 px-6 py-2.5 rounded-full border border-white/60 backdrop-blur-md shadow-sm">
-          {navLinks.map((link) => {
-            const active =
-              (link.href === "/" && isHomeActive) ||
-              (link.href === "/services" && isServicesActive);
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`text-sm font-semibold transition-all duration-200 ${
-                  active
-                    ? "bg-[#111817] text-white px-3.5 py-1 rounded-full shadow-xs"
-                    : "text-[#111817]/75 hover:text-[#20A85A]"
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-        </nav>
+          {/* Desktop Center Nav Links */}
+          <nav className="hidden md:flex items-center gap-1 px-1">
+            {navLinks.map((link) => {
+              const active =
+                (link.href === "/" && isHomeActive) ||
+                (link.href === "/services" && isServicesActive);
 
-        {/* Right: Let's Talk CTA */}
-        <div className="pointer-events-auto hidden md:flex items-center gap-4">
-          <MagneticButton href="#contact" variant="primary" showArrow={true}>
-            Let&apos;s Talk
-          </MagneticButton>
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`text-xs sm:text-[13px] font-semibold px-3.5 py-1.5 rounded-full transition-all duration-200 ${
+                    active
+                      ? "bg-[#111111] text-white shadow-xs"
+                      : "text-[#111111]/75 hover:text-[#111111] hover:bg-black/5"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Utility Icon + Yellow Pill CTA */}
+          <div className="hidden sm:flex items-center gap-1.5 pl-1">
+            <Link
+              href="/services"
+              aria-label="Explore Services"
+              className="w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center hover:bg-black/80 transition-colors"
+              title="All Services"
+            >
+              <Globe className="w-3.5 h-3.5" />
+            </Link>
+
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs font-bold tracking-tight transition-all shadow-xs active:scale-95"
+            >
+              <span>Book a free call</span>
+              <span className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </a>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Navigation Menu"
+            className="md:hidden p-2 rounded-full bg-[#F4F4F0] text-[#111111] hover:bg-black/10 transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
-
-        {/* Mobile Hamburger Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="pointer-events-auto md:hidden p-2 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#111817] hover:bg-white transition-colors shadow-xs"
-          aria-label="Toggle Navigation Menu"
-        >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto md:hidden fixed inset-x-0 top-[65px] bg-[#F8FAF7]/95 backdrop-blur-xl border-b border-[#E5E9E2] px-6 py-8 shadow-xl animate-fadeIn">
-          <div className="flex flex-col gap-6 text-center">
+        <div className="pointer-events-auto md:hidden mt-3 max-w-sm mx-auto rounded-[28px] bg-white/95 backdrop-blur-xl border border-black/10 p-6 shadow-2xl">
+          <div className="flex flex-col gap-3 text-center">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg font-bold text-[#111817] hover:text-[#20A85A] transition-colors"
+                className="text-base font-bold text-[#111111] py-2 rounded-full hover:bg-[#F4F4F0] transition-colors"
               >
                 {link.name}
               </Link>
             ))}
-            <div className="pt-4 border-t border-[#E5E9E2] flex justify-center">
-              <MagneticButton
-                href="#contact"
-                variant="primary"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full justify-center"
-              >
-                Let&apos;s Talk
-              </MagneticButton>
-            </div>
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F5D029] text-[#111111] text-sm font-bold"
+            >
+              <span>Book a free call</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       )}
