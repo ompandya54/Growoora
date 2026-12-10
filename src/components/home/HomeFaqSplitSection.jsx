@@ -76,7 +76,7 @@ export default function HomeFaqSplitSection() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 pt-1 pl-14 text-xs sm:text-sm text-[#555754] leading-relaxed border-t border-black/5">
+                    <div className="px-5 sm:px-6 pb-5 pt-2 sm:pl-14 text-xs sm:text-sm text-[#555754] leading-relaxed border-t border-black/5">
                       {item.answer}
                     </div>
                   )}

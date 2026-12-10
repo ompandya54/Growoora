@@ -138,7 +138,7 @@ export default function AboutPageClient() {
       {/* ============================================================== */}
       <section
         onMouseMove={handleHeroPointer}
-        className="pt-28 sm:pt-36 pb-16 sm:pb-24 relative"
+        className="pt-24 sm:pt-36 pb-12 sm:pb-24 relative"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -149,10 +149,10 @@ export default function AboutPageClient() {
                 <span>{aboutHero.eyebrow}</span>
               </div>
 
-              <h1 className="text-[clamp(2.35rem,5.2vw,4.35rem)] font-bold tracking-[-0.035em] leading-[1.02] text-[#111111]">
+              <h1 className="text-[clamp(2.05rem,5.2vw,4.35rem)] font-bold tracking-[-0.035em] leading-[1.02] text-[#111111]">
                 <span className="block">{aboutHero.titleLine1}</span>
                 <span className="block">{aboutHero.titleLine2}</span>
-                <span className="inline-block mt-1.5 px-3 sm:px-4 py-0.5 rounded-xl bg-[#F5D029] text-[#111111]">
+                <span className="inline-block mt-1.5 px-3 sm:px-4 py-0.5 rounded-xl bg-[#8FE63B] text-[#111111]">
                   {aboutHero.titleHighlight}
                 </span>
               </h1>
@@ -170,7 +170,7 @@ export default function AboutPageClient() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#contact"
-                  className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+                  className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
                 >
                   <span>Get in Touch</span>
                   <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
@@ -190,12 +190,12 @@ export default function AboutPageClient() {
 
             {/* Right Interactive 3D WebGL Stage */}
             <div className="lg:col-span-5">
-              <div className="relative h-[390px] sm:h-[470px] rounded-[30px] bg-[#121313] border border-white/10 shadow-2xl overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(245,208,41,0.14),transparent_65%)] pointer-events-none" />
+              <div className="relative h-[310px] sm:h-[470px] rounded-[26px] sm:rounded-[30px] bg-[#121313] border border-white/10 shadow-2xl overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(143,230,59,0.14),transparent_65%)] pointer-events-none" />
 
                 {/* Top HUD */}
                 <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5D029]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#8FE63B]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#8FE63B] animate-pulse" />
                     <span>3D STUDIO CORE</span>
                   </span>
@@ -213,7 +213,7 @@ export default function AboutPageClient() {
 
                 {/* Bottom Stage Legend */}
                 <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-full bg-[#F5D029] text-[#111111] text-[10px] font-mono font-bold">
+                  <span className="px-2.5 py-1 rounded-full bg-[#8FE63B] text-[#111111] text-[10px] font-mono font-bold">
                     01. START
                   </span>
                   <span className="px-2.5 py-1 rounded-full bg-[#8FE63B] text-[#111111] text-[10px] font-mono font-bold">
@@ -237,8 +237,8 @@ export default function AboutPageClient() {
           <div className="rounded-[30px] sm:rounded-[38px] bg-[#121313] text-white p-7 sm:p-12 lg:p-14 shadow-2xl border border-white/10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/10">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#F5D029] mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F5D029]" />
+                <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#8FE63B] mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8FE63B]" />
                   <span>{whoWeAre.eyebrow}</span>
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
@@ -259,12 +259,12 @@ export default function AboutPageClient() {
             </div>
 
             <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="font-serif italic text-lg sm:text-2xl text-[#F5D029]">
+              <p className="font-serif italic text-lg sm:text-2xl text-[#8FE63B]">
                 &ldquo;{whoWeAre.closingLine}&rdquo;
               </p>
               <a
                 href="#our-story"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#111111] text-xs font-bold hover:bg-[#F5D029] transition-colors shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#111111] text-xs font-bold hover:bg-[#8FE63B] transition-colors shrink-0"
               >
                 <span>Read Our Story</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -315,7 +315,7 @@ export default function AboutPageClient() {
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${
                           isMiddle
-                            ? "bg-[#F5D029] text-[#111111]"
+                            ? "bg-[#8FE63B] text-[#111111]"
                             : "bg-[#F4F4F0] text-[#111111]"
                         }`}
                       >
@@ -324,7 +324,7 @@ export default function AboutPageClient() {
                       <span
                         className={`w-2.5 h-2.5 rounded-full ${
                           idx === 0
-                            ? "bg-[#F5D029]"
+                            ? "bg-[#8FE63B]"
                             : idx === 1
                             ? "bg-[#8FE63B]"
                             : "bg-[#20A85A]"
@@ -338,7 +338,7 @@ export default function AboutPageClient() {
                       </h3>
                       <p
                         className={`text-xs font-mono font-bold uppercase tracking-wider mt-1 ${
-                          isMiddle ? "text-[#F5D029]" : "text-[#20A85A]"
+                          isMiddle ? "text-[#8FE63B]" : "text-[#20A85A]"
                         }`}
                       >
                         {stage.subtitle}
@@ -371,7 +371,7 @@ export default function AboutPageClient() {
           </div>
 
           {/* Philosophy Banner */}
-          <div className="rounded-[24px] bg-[#F5D029] text-[#111111] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+          <div className="rounded-[24px] bg-[#8FE63B] text-[#111111] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
             <div>
               <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
                 {ourStory.tagline}
@@ -429,7 +429,7 @@ export default function AboutPageClient() {
                     className={`px-3.5 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
                       !showAllPillars && isSelected
                         ? "bg-[#111111] text-white shadow-sm"
-                        : "bg-white hover:bg-[#F5D029] text-[#111111] border border-black/10"
+                        : "bg-white hover:bg-[#8FE63B] text-[#111111] border border-black/10"
                     }`}
                   >
                     {pillar.number}. {pillar.title}
@@ -452,7 +452,7 @@ export default function AboutPageClient() {
             <div className="rounded-[30px] bg-white border border-black/10 p-7 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-6 space-y-4">
                 <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 rounded-2xl bg-[#F5D029] text-[#111111] flex items-center justify-center">
+                  <span className="w-11 h-11 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
                     {React.createElement(PILLAR_ICONS[activePillar.number] || Code2, {
                       className: "w-5 h-5",
                     })}
@@ -478,7 +478,7 @@ export default function AboutPageClient() {
                   {activePillar.slug ? (
                     <Link
                       href={`/services/${activePillar.slug}`}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#F5D029] text-white hover:text-[#111111] text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#8FE63B] text-white hover:text-[#111111] text-xs font-bold transition-colors"
                     >
                       <span>Explore {activePillar.title}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -486,7 +486,7 @@ export default function AboutPageClient() {
                   ) : (
                     <a
                       href="#contact"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#F5D029] text-white hover:text-[#111111] text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#8FE63B] text-white hover:text-[#111111] text-xs font-bold transition-colors"
                     >
                       <span>Discuss Game Development</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -577,7 +577,7 @@ export default function AboutPageClient() {
                     onClick={() => setMissionMode("mission")}
                     className={`px-5 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
                       missionMode === "mission"
-                        ? "bg-[#F5D029] text-[#111111]"
+                        ? "bg-[#8FE63B] text-[#111111]"
                         : "text-white/75 hover:text-white"
                     }`}
                   >
@@ -599,7 +599,7 @@ export default function AboutPageClient() {
                 {/* Active Panel */}
                 {missionMode === "mission" ? (
                   <div className="space-y-4">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#F5D029] block">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#8FE63B] block">
                       {missionAndVision.mission.eyebrow}
                     </span>
                     <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
@@ -630,7 +630,7 @@ export default function AboutPageClient() {
 
               {/* Right Live 3D Globe Stage */}
               <div className="lg:col-span-5">
-                <div className="relative h-[340px] sm:h-[400px] rounded-[28px] bg-[#052B2C] border border-white/15 overflow-hidden shadow-inner">
+                <div className="relative h-[270px] sm:h-[400px] rounded-[24px] sm:rounded-[28px] bg-[#052B2C] border border-white/15 overflow-hidden shadow-inner">
                   <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
                     <span className="text-[10px] font-mono uppercase tracking-widest text-white/70">
                       GLOBAL DIGITAL NETWORK
@@ -638,7 +638,7 @@ export default function AboutPageClient() {
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                         missionMode === "mission"
-                          ? "bg-[#F5D029] text-[#111111]"
+                          ? "bg-[#8FE63B] text-[#111111]"
                           : "bg-[#8FE63B] text-[#111111]"
                       }`}
                     >
@@ -685,7 +685,7 @@ export default function AboutPageClient() {
                   className="rounded-[24px] bg-white border border-black/8 p-6 sm:p-7 shadow-xs hover:shadow-xl transition-shadow flex flex-col justify-between gap-5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="w-10 h-10 rounded-2xl bg-[#F5D029] text-[#111111] flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
                       <IconComp className="w-5 h-5" />
                     </span>
                     <span className="text-xs font-mono font-bold text-[#999994]">
@@ -736,7 +736,7 @@ export default function AboutPageClient() {
                 className="rounded-[24px] bg-[#121313] text-white border border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-lg"
               >
                 <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[#F5D029] text-[#111111] text-xs font-mono font-bold">
+                  <span className="px-3 py-1 rounded-full bg-[#8FE63B] text-[#111111] text-xs font-mono font-bold">
                     PHASE {step.number}
                   </span>
                   <span className="w-2 h-2 rounded-full bg-[#8FE63B]" />
@@ -799,7 +799,7 @@ export default function AboutPageClient() {
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center ${
                           isSelected
-                            ? "bg-[#F5D029] text-[#111111]"
+                            ? "bg-[#8FE63B] text-[#111111]"
                             : "bg-white text-[#111111]"
                         }`}
                       >
@@ -875,7 +875,7 @@ export default function AboutPageClient() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-5">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono font-bold uppercase tracking-widest text-[#F5D029]">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono font-bold uppercase tracking-widest text-[#8FE63B]">
                   {aboutCta.eyebrow}
                 </span>
 
@@ -889,7 +889,7 @@ export default function AboutPageClient() {
                   ))}
                 </div>
 
-                <p className="font-serif italic text-xl sm:text-2xl text-[#F5D029]">
+                <p className="font-serif italic text-xl sm:text-2xl text-[#8FE63B]">
                   {aboutCta.tagline}
                 </p>
               </div>
@@ -901,10 +901,10 @@ export default function AboutPageClient() {
 
                 <a
                   href={`mailto:${growooraContact.email}`}
-                  className="flex items-center justify-between p-4 rounded-2xl bg-[#121313] border border-white/10 hover:border-[#F5D029] transition-colors"
+                  className="flex items-center justify-between p-4 rounded-2xl bg-[#121313] border border-white/10 hover:border-[#8FE63B] transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <Mail className="w-4 h-4 text-[#F5D029]" />
+                    <Mail className="w-4 h-4 text-[#8FE63B]" />
                     <span className="text-xs sm:text-sm font-bold">
                       {growooraContact.email}
                     </span>
@@ -914,10 +914,10 @@ export default function AboutPageClient() {
 
                 <a
                   href={growooraContact.phoneHref}
-                  className="flex items-center justify-between p-4 rounded-2xl bg-[#121313] border border-white/10 hover:border-[#F5D029] transition-colors"
+                  className="flex items-center justify-between p-4 rounded-2xl bg-[#121313] border border-white/10 hover:border-[#8FE63B] transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <Phone className="w-4 h-4 text-[#F5D029]" />
+                    <Phone className="w-4 h-4 text-[#8FE63B]" />
                     <span className="text-xs sm:text-sm font-bold font-mono">
                       {growooraContact.phone}
                     </span>
@@ -927,7 +927,7 @@ export default function AboutPageClient() {
 
                 <a
                   href={`mailto:${growooraContact.email}?subject=Start%20a%20Project%20-%20Growoora`}
-                  className="w-full inline-flex items-center justify-between px-5 py-3.5 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs sm:text-sm font-bold transition-all shadow-md"
+                  className="w-full inline-flex items-center justify-between px-5 py-3.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold transition-all shadow-md"
                 >
                   <span>Get in Touch</span>
                   <ArrowRight className="w-4 h-4" />

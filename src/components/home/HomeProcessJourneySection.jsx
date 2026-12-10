@@ -95,8 +95,8 @@ export default function HomeProcessJourneySection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Top-Left Editorial Header (Matching Video 00:21 - 00:23) */}
         <div className="max-w-md space-y-4">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#F5D029]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F5D029]" />
+          <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#8FE63B]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8FE63B]" />
             <span>OUR PROCESS</span>
           </div>
 
@@ -112,7 +112,7 @@ export default function HomeProcessJourneySection() {
 
           <Link
             href="/services#approach"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[#F5D029] transition-colors pt-1"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[#8FE63B] transition-colors pt-1"
           >
             <span>See how we work</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export default function HomeProcessJourneySection() {
             <path
               ref={pathRef}
               d="M 850 60 C 660 60, 620 220, 320 240 C 160 250, 140 350, 290 360 C 440 370, 680 390, 820 440 C 900 470, 850 560, 700 580 C 520 605, 360 640, 210 710"
-              stroke="#F5D029"
+              stroke="#8FE63B"
               strokeWidth="5"
               strokeLinecap="round"
             />
@@ -154,11 +154,11 @@ export default function HomeProcessJourneySection() {
                 key={node.id}
                 className={`absolute ${node.posClass} max-w-[260px] flex items-start gap-3.5 group`}
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#F5D029] text-[#111111] flex items-center justify-center shrink-0 shadow-[0_12px_30px_rgba(245,208,41,0.35)] group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center shrink-0 shadow-[0_12px_30px_rgba(143,230,59,0.35)] group-hover:scale-110 transition-transform">
                   <IconComp className="w-5 h-5" />
                 </div>
                 <div className="bg-[#052B2C]/90 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 shadow-xl">
-                  <span className="text-[10px] font-mono font-bold text-[#F5D029] block">
+                  <span className="text-[10px] font-mono font-bold text-[#8FE63B] block">
                     STEP {node.id}
                   </span>
                   <h3 className="text-sm font-bold text-white mt-0.5">
@@ -182,11 +182,11 @@ export default function HomeProcessJourneySection() {
                 key={node.id}
                 className="flex items-start gap-4 p-4 rounded-2xl bg-[#052B2C] border border-white/15"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#F5D029] text-[#111111] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#8FE63B] text-[#111111] flex items-center justify-center shrink-0">
                   <IconComp className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-[#F5D029]">
+                  <span className="text-[10px] font-mono font-bold text-[#8FE63B]">
                     STEP {node.id}
                   </span>
                   <h3 className="text-base font-bold text-white">{node.title}</h3>

@@ -103,14 +103,14 @@ export default function HomeFinalCtaSection() {
             <span>Ready for new projects</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-[-0.035em] leading-[1.02] uppercase">
+          <h2 className="text-[1.75rem] sm:text-5xl lg:text-7xl font-extrabold tracking-[-0.035em] leading-[1.02] uppercase">
             <span className="block leading-[1.05]">HAVE AN IDEA?</span>
             <span className="mt-1 flex items-center justify-center gap-3 h-[1.12em]">
               <span className="leading-none">LET&apos;S</span>
-              <span className="inline-flex items-center h-[1.05em] text-[#F5D029] leading-none whitespace-nowrap">
+              <span className="inline-flex items-center h-[1.05em] text-[#8FE63B] leading-none whitespace-nowrap">
                 <span>{typedVerb}</span>
                 <span aria-hidden="true" className="inline-block w-0 overflow-hidden select-none">{"\u200B"}</span>
-                <span className="inline-block w-[3px] h-[0.78em] bg-[#F5D029] ml-1 animate-pulse shrink-0" />
+                <span className="inline-block w-[3px] h-[0.78em] bg-[#8FE63B] ml-1 animate-pulse shrink-0" />
               </span>
             </span>
           </h2>
@@ -123,7 +123,7 @@ export default function HomeFinalCtaSection() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a
               href="mailto:growoora.info@gmail.com?subject=Free%20Discovery%20Call%20-%20Growoora"
-              className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2.5 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs sm:text-sm font-bold shadow-lg transition-all active:scale-95"
+              className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold shadow-lg transition-all active:scale-95"
             >
               <span>Book a free call</span>
               <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
@@ -135,13 +135,13 @@ export default function HomeFinalCtaSection() {
               href="tel:+917016653952"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#F5D029]" />
+              <Phone className="w-3.5 h-3.5 text-[#8FE63B]" />
               <span>+91 7016653952</span>
             </a>
 
             <a
               href="mailto:growoora.info@gmail.com"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white/80 hover:text-[#F5D029] transition-colors px-2"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white/80 hover:text-[#8FE63B] transition-colors px-2"
             >
               <span>Send a message</span>
               <ArrowRight className="w-3.5 h-3.5" />

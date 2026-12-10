@@ -33,21 +33,32 @@ export default function Navbar() {
   const isHomeActive = pathname === "/";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pt-4 sm:pt-5 px-4 transition-all duration-300 pointer-events-none">
-      {/* Centered Floating Capsule Navbar (Matching Video 00:02+) */}
-      <div className="max-w-fit mx-auto pointer-events-auto">
+    <header className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-5 px-3 sm:px-4 transition-all duration-300 pointer-events-none">
+      {/* Centered Floating Capsule Navbar */}
+      <div className="w-full max-w-md md:max-w-fit mx-auto pointer-events-auto">
         <div
-          className={`flex items-center gap-2 sm:gap-3 rounded-full bg-white/92 backdrop-blur-xl border border-black/10 px-2 py-1.5 transition-shadow duration-300 ${
-            scrolled ? "shadow-[0_12px_32px_rgba(0,0,0,0.12)]" : "shadow-[0_6px_20px_rgba(0,0,0,0.06)]"
+          className={`flex items-center justify-between md:justify-start gap-2 sm:gap-3 rounded-full bg-white/92 backdrop-blur-xl border border-black/10 px-2 py-1.5 transition-shadow duration-300 ${
+            scrolled
+              ? "shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+              : "shadow-[0_6px_20px_rgba(0,0,0,0.06)]"
           }`}
         >
-          {/* Left Circular Brand Badge */}
+          {/* Left Circular Brand Badge + Mobile Brand Wordmark */}
           <Link
             href="/"
             aria-label="Growoora Home"
-            className="w-9 h-9 rounded-full bg-[#111111] flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
+            className="flex items-center gap-2.5 shrink-0 group"
           >
-            <GrowooraLogo className="w-5 h-5" showText={false} strokeColor="#FFFFFF" />
+            <span className="w-9 h-9 rounded-full bg-[#111111] flex items-center justify-center group-hover:scale-105 transition-transform">
+              <GrowooraLogo
+                className="w-5 h-5"
+                showText={false}
+                strokeColor="#FFFFFF"
+              />
+            </span>
+            <span className="md:hidden text-xs font-extrabold tracking-[0.16em] text-[#111111] uppercase">
+              GROWOORA
+            </span>
           </Link>
 
           {/* Desktop Center Nav Links */}
@@ -74,8 +85,8 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Utility Icon + Yellow Pill CTA */}
-          <div className="hidden sm:flex items-center gap-1.5 pl-1">
+          {/* Desktop Utility Icon + Green Pill CTA */}
+          <div className="hidden md:flex items-center gap-1.5 pl-1">
             <Link
               href="/services"
               aria-label="Explore Services"
@@ -87,7 +98,7 @@ export default function Navbar() {
 
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs font-bold tracking-tight transition-all shadow-xs active:scale-95"
+              className="group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs font-bold tracking-tight transition-all shadow-xs active:scale-95"
             >
               <span>Book a free call</span>
               <span className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
@@ -96,36 +107,61 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            className="md:hidden p-2 rounded-full bg-[#F4F4F0] text-[#111111] hover:bg-black/10 transition-colors"
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+          {/* Mobile Right: Compact Call Pill + Hamburger */}
+          <div className="flex md:hidden items-center gap-1.5">
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#8FE63B] text-[#111111] text-[11px] font-bold"
+            >
+              <span>Call</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
+              className="w-9 h-9 rounded-full bg-[#F4F4F0] text-[#111111] hover:bg-black/10 transition-colors flex items-center justify-center"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto md:hidden mt-3 max-w-sm mx-auto rounded-[28px] bg-white/95 backdrop-blur-xl border border-black/10 p-6 shadow-2xl">
-          <div className="flex flex-col gap-3 text-center">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-bold text-[#111111] py-2 rounded-full hover:bg-[#F4F4F0] transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
+        <div className="pointer-events-auto md:hidden mt-2.5 max-w-md mx-auto rounded-[28px] bg-white/95 backdrop-blur-xl border border-black/10 p-5 shadow-2xl">
+          <div className="flex flex-col gap-1.5 text-center">
+            {navLinks.map((link) => {
+              const active =
+                (link.href === "/" && isHomeActive) ||
+                (link.href === "/services" && isServicesActive) ||
+                (link.href === "/about" && isAboutActive);
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-sm font-bold py-2.5 rounded-full transition-colors ${
+                    active
+                      ? "bg-[#111111] text-white"
+                      : "text-[#111111] hover:bg-[#F4F4F0]"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F5D029] text-[#111111] text-sm font-bold"
+              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#8FE63B] text-[#111111] text-sm font-bold"
             >
               <span>Book a free call</span>
               <ArrowUpRight className="w-4 h-4" />

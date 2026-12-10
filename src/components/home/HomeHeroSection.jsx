@@ -54,7 +54,7 @@ const SHOWCASE_CARDS = [
     title: "E-Commerce Storefront",
     bg: "bg-[#E6E4DC]",
     image:
-      "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=900&auto=format&fit=crop",
   },
   {
     id: "card-8",
@@ -175,6 +175,7 @@ export default function HomeHeroSection({ ready = true }) {
   const scrollBoostRef = useRef(0);
   const lastScrollYRef = useRef(0);
   const pausedRef = useRef(false);
+  const touchStartXRef = useRef(null);
 
   useEffect(() => {
     readyRef.current = ready;
@@ -297,15 +298,15 @@ export default function HomeHeroSection({ ready = true }) {
   return (
     <section className="relative bg-[#F4F4F0] text-[#111111] overflow-hidden">
       {/* Above-the-fold Hero Stage */}
-      <div className="min-h-[100svh] flex flex-col justify-between pt-[72px] sm:pt-[82px] lg:pt-[clamp(4.8rem,8.5vh,6.75rem)] pb-6 sm:pb-8">
-        <div className="flex-1 flex flex-col items-center justify-center gap-4 sm:gap-5 lg:gap-[clamp(1rem,2.5vh,2.1rem)]">
+      <div className="min-h-[100svh] flex flex-col justify-between pt-[76px] sm:pt-[86px] lg:pt-[clamp(4.8rem,8.5vh,6.75rem)] pb-5 sm:pb-8">
+        <div className="flex-1 flex flex-col items-center justify-center gap-5 sm:gap-6 lg:gap-[clamp(1rem,2.5vh,2.1rem)]">
           {/* 1. Responsive Editorial Headline */}
           <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <h1 className="text-[clamp(2.2rem,min(6vw,7.8vh),5.6rem)] font-bold tracking-[-0.04em] leading-[0.98] text-[#111111]">
+            <h1 className="text-[clamp(2.15rem,min(7.5vw,7.5vh),5.6rem)] font-bold tracking-[-0.04em] leading-[0.98] text-[#111111]">
               <span className="block leading-[1.04]">From Idea</span>
               <span className="mt-1 sm:mt-1.5 flex items-center justify-center gap-2 sm:gap-3.5 h-[1.16em]">
                 <span className="leading-none">to</span>
-                <span className="inline-flex items-center h-[1.08em] px-2.5 sm:px-4 rounded-xl bg-[#F5D029] text-[#111111] shadow-xs leading-none whitespace-nowrap">
+                <span className="inline-flex items-center h-[1.08em] px-2.5 sm:px-4 rounded-xl bg-[#8FE63B] text-[#111111] shadow-xs leading-none whitespace-nowrap">
                   <span>{typedWord}</span>
                   <span
                     aria-hidden="true"
@@ -319,7 +320,7 @@ export default function HomeHeroSection({ ready = true }) {
             </h1>
           </div>
 
-          {/* 2. 3D Depth Coverflow Showcase Carousel */}
+          {/* 2. 3D Depth Coverflow Showcase Carousel (Supports Touch Swipe on Mobile) */}
           <div
             onMouseEnter={() => {
               pausedRef.current = true;
@@ -327,7 +328,24 @@ export default function HomeHeroSection({ ready = true }) {
             onMouseLeave={() => {
               pausedRef.current = false;
             }}
-            className="relative w-full h-[clamp(170px,29vh,330px)] flex items-center justify-center overflow-hidden select-none"
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+              pausedRef.current = true;
+            }}
+            onTouchMove={(e) => {
+              if (touchStartXRef.current === null) return;
+              const currentX = e.touches[0]?.clientX ?? touchStartXRef.current;
+              const dx = touchStartXRef.current - currentX;
+              touchStartXRef.current = currentX;
+              const total = SHOWCASE_CARDS.length;
+              offsetRef.current =
+                (((offsetRef.current + dx * 0.0055) % total) + total) % total;
+            }}
+            onTouchEnd={() => {
+              touchStartXRef.current = null;
+              pausedRef.current = false;
+            }}
+            className="relative w-full h-[clamp(175px,28vh,330px)] flex items-center justify-center overflow-hidden select-none touch-pan-y"
           >
             {SHOWCASE_CARDS.map((card, i) => (
               <div
@@ -339,7 +357,7 @@ export default function HomeHeroSection({ ready = true }) {
                   zIndex: i === 0 ? 50 : 10,
                   opacity: i === 0 ? 1 : 0,
                 }}
-                className={`absolute w-[clamp(175px,min(42vw,31vh),320px)] h-[clamp(165px,28vh,315px)] overflow-hidden border border-black/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.32)] will-change-transform ${card.bg}`}
+                className={`absolute w-[clamp(165px,min(45vw,30vh),320px)] h-[clamp(168px,26.5vh,315px)] overflow-hidden border border-black/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.32)] will-change-transform ${card.bg}`}
               >
                 <Image
                   src={card.image}
@@ -363,7 +381,7 @@ export default function HomeHeroSection({ ready = true }) {
             <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2.5 pl-4 sm:pl-5 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+                className="group inline-flex items-center gap-2.5 pl-4 sm:pl-5 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
               >
                 <span>Book a free call</span>
                 <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">

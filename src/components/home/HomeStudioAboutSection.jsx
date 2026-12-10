@@ -67,7 +67,7 @@ export default function HomeStudioAboutSection() {
       >
         <path
           d="M 180 0 C 120 110, 320 180, 560 110 C 780 45, 960 75, 1140 165"
-          stroke="#F5D029"
+          stroke="#8FE63B"
           strokeWidth="4"
           strokeLinecap="round"
         />
@@ -108,7 +108,7 @@ export default function HomeStudioAboutSection() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+                className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
               >
                 <span>Book a free call</span>
                 <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
@@ -167,7 +167,7 @@ export default function HomeStudioAboutSection() {
               style={{
                 transform: `perspective(800px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
               }}
-              className="w-[260px] sm:w-[290px] rounded-[26px] bg-[#121313] text-white border border-white/15 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.45)] p-5 transition-transform duration-200 ease-out cursor-pointer select-none"
+              className="w-[240px] sm:w-[290px] rounded-[24px] sm:rounded-[26px] bg-[#121313] text-white border border-white/15 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.45)] p-4 sm:p-5 transition-transform duration-200 ease-out cursor-pointer select-none"
             >
               {/* Punch Slot */}
               <div className="w-12 h-2 rounded-full bg-white/15 mx-auto mb-5" />
@@ -182,7 +182,7 @@ export default function HomeStudioAboutSection() {
                     strokeColor="#FFFFFF"
                   />
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#F5D029]">
+                <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#8FE63B]">
                   OFFICIAL STUDIO PASS
                 </span>
                 <h3 className="text-xl font-extrabold tracking-tight text-white mt-1">
@@ -208,7 +208,7 @@ export default function HomeStudioAboutSection() {
             {TECH_ECOSYSTEM.map((tech) => (
               <div
                 key={tech}
-                className="px-4 py-2.5 rounded-xl bg-white border border-black/8 shadow-2xs text-xs font-mono font-bold text-[#111111]/70 hover:text-[#111111] hover:border-[#F5D029] transition-all"
+                className="px-4 py-2.5 rounded-xl bg-white border border-black/8 shadow-2xs text-xs font-mono font-bold text-[#111111]/70 hover:text-[#111111] hover:border-[#8FE63B] transition-all"
               >
                 {tech}
               </div>

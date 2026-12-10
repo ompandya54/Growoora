@@ -10,7 +10,7 @@ export const projectsData = [
     tech: ["Next.js", "Three.js", "Shopify Plus", "GSAP"],
     accent: "#8FE63B",
     bgGradient: "from-lime-500/10 via-emerald-500/5 to-transparent",
-    image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1200&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=1200&auto=format&fit=crop"
   },
   {
     id: "02",

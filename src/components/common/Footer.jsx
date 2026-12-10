@@ -65,11 +65,11 @@ function DotMatrixWordmark() {
       {/* Ambient Emerald/Lime Glow Behind Dot Matrix */}
       <div className="pointer-events-none absolute left-1/3 top-1/2 -translate-y-1/2 w-64 h-40 rounded-full bg-[#8FE63B]/20 blur-[70px] opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
 
-      <div className="grid grid-cols-8 gap-2 sm:gap-4 lg:gap-6 items-end w-full">
+      <div className="grid grid-cols-8 gap-1.5 sm:gap-4 lg:gap-6 items-end w-full">
         {word.map((char, charIdx) => {
           const matrix = DOT_LETTERS[char];
           return (
-            <div key={`${char}-${charIdx}`} className="grid grid-cols-5 gap-[2px] sm:gap-1">
+            <div key={`${char}-${charIdx}`} className="grid grid-cols-5 gap-[1.5px] sm:gap-1">
               {matrix.flatMap((row, rIdx) =>
                 row.split("").map((cell, cIdx) => (
                   <span
@@ -122,19 +122,19 @@ export default function Footer() {
             <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1">
               MENU
             </span>
-            <Link href="/" className="text-white/80 hover:text-[#F5D029] transition-colors">
+            <Link href="/" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               Home
             </Link>
-            <Link href="/services" className="text-white/80 hover:text-[#F5D029] transition-colors">
+            <Link href="/services" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               Services
             </Link>
-            <Link href="/#work" className="text-white/80 hover:text-[#F5D029] transition-colors">
+            <Link href="/#work" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               Work
             </Link>
-            <Link href="/#process" className="text-white/80 hover:text-[#F5D029] transition-colors">
+            <Link href="/#process" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               Process
             </Link>
-            <Link href="/about" className="text-white/80 hover:text-[#F5D029] transition-colors">
+            <Link href="/about" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               About
             </Link>
           </div>
@@ -148,7 +148,7 @@ export default function Footer() {
               href="https://growoora.info"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/80 hover:text-[#F5D029] transition-colors"
+              className="text-white/80 hover:text-[#8FE63B] transition-colors"
             >
               growoora.info ↗
             </a>
@@ -156,7 +156,7 @@ export default function Footer() {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/80 hover:text-[#F5D029] transition-colors"
+              className="text-white/80 hover:text-[#8FE63B] transition-colors"
             >
               Instagram ↗
             </a>
@@ -164,13 +164,13 @@ export default function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/80 hover:text-[#F5D029] transition-colors"
+              className="text-white/80 hover:text-[#8FE63B] transition-colors"
             >
               LinkedIn ↗
             </a>
             <a
               href="tel:+917016653952"
-              className="text-white/80 hover:text-[#F5D029] transition-colors"
+              className="text-white/80 hover:text-[#8FE63B] transition-colors"
             >
               Phone ↗
             </a>
@@ -180,7 +180,7 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-3">
             <a
               href="mailto:growoora.info@gmail.com"
-              className="text-sm sm:text-base font-bold text-[#F5D029] hover:underline"
+              className="text-sm sm:text-base font-bold text-[#8FE63B] hover:underline"
             >
               growoora.info@gmail.com
             </a>
@@ -192,7 +192,7 @@ export default function Footer() {
             </a>
             <a
               href="#contact"
-              className="mt-1 group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#F5D029] hover:bg-[#ebd018] text-[#111111] text-xs font-bold transition-all"
+              className="mt-1 group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs font-bold transition-all"
             >
               <span>Book a free call</span>
               <span className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
@@ -203,14 +203,14 @@ export default function Footer() {
         </div>
 
         {/* Middle Utility Bar */}
-        <div className="py-5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-white/45 border-b border-white/10">
+        <div className="py-5 flex flex-wrap items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-widest text-white/45 border-b border-white/10">
           <Link href="/printigo/privacy-policy" className="hover:text-white transition-colors">
             PRIVACY POLICY • TERMS
           </Link>
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 hover:text-[#F5D029] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 hover:text-[#8FE63B] transition-colors cursor-pointer"
           >
             <span>BACK TO TOP</span>
             <ArrowUp className="w-3 h-3" />

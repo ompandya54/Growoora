@@ -19,9 +19,6 @@ export default function GrowooraLogo({
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-full transform transition-transform duration-500 group-hover:scale-105"
         >
-          {/* Subtle Outer Ring Glow */}
-          <circle cx="50" cy="50" r="45" stroke="url(#logoGlowGrad)" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
-          
           {/* Stylized "G" Body */}
           <path
             d="M 68 32 C 60 22 42 20 28 32 C 14 44 14 66 28 78 C 42 90 64 88 74 76 C 80 68 82 58 82 52 H 48"
@@ -54,10 +51,6 @@ export default function GrowooraLogo({
           {/* Gradients */}
           <defs>
             <linearGradient id="leafGrad" x1="62" y1="16" x2="88" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#8FE63B" />
-              <stop offset="100%" stopColor="#20A85A" />
-            </linearGradient>
-            <linearGradient id="logoGlowGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#8FE63B" />
               <stop offset="100%" stopColor="#20A85A" />
             </linearGradient>

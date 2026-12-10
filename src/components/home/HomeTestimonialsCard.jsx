@@ -20,13 +20,13 @@ export default function HomeTestimonialsCard() {
     <section className="py-12 sm:py-20 bg-[#F4F4F0] text-[#111111]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Centered Obsidian Rounded Testimonials Card (Matching Video 00:36 - 00:42) */}
-        <div className="rounded-[28px] sm:rounded-[36px] bg-[#121313] text-white px-6 sm:px-14 py-14 sm:py-20 text-center shadow-2xl border border-white/10">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-white/60 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F5D029]" />
+        <div className="rounded-[24px] sm:rounded-[36px] bg-[#121313] text-white px-5 sm:px-14 py-12 sm:py-20 text-center shadow-2xl border border-white/10">
+          <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-white/60 mb-5 sm:mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8FE63B]" />
             <span>TESTIMONIALS</span>
           </div>
 
-          <blockquote className="max-w-3xl mx-auto text-xl sm:text-3xl lg:text-[2.1rem] font-medium tracking-[-0.02em] leading-[1.3] text-white min-h-[120px] flex items-center justify-center">
+          <blockquote className="max-w-3xl mx-auto text-lg sm:text-3xl lg:text-[2.1rem] font-medium tracking-[-0.02em] leading-[1.35] text-white sm:min-h-[120px] flex items-center justify-center">
             &ldquo;{activeItem.quote}&rdquo;
           </blockquote>
 
@@ -51,7 +51,7 @@ export default function HomeTestimonialsCard() {
                   <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono font-bold ${
                       isSelected
-                        ? "bg-[#121313] text-[#F5D029]"
+                        ? "bg-[#121313] text-[#8FE63B]"
                         : "bg-white/15 text-white"
                     }`}
                   >
@@ -76,7 +76,7 @@ export default function HomeTestimonialsCard() {
           <div className="mt-7">
             <a
               href="#work"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-[#F5D029] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-[#8FE63B] transition-colors"
             >
               <span>View project</span>
               <ArrowRight className="w-3.5 h-3.5" />

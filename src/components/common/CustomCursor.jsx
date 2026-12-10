@@ -69,7 +69,7 @@ export default function CustomCursor() {
   if (!isVisible) return null;
 
   return (
-    <div className="custom-cursor pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
+    <div className="custom-cursor hidden md:block pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
       {/* Inner precise dot */}
       <div
         className="fixed top-0 left-0 w-2.5 h-2.5 bg-[#111817] rounded-full transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-75"

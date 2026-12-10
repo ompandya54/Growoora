@@ -44,13 +44,13 @@ export default function HomePostLaunchSection() {
                 ].map((row) => (
                   <div
                     key={row.label}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white border border-black/6 text-xs"
+                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white border border-black/6 text-[11px] sm:text-xs"
                   >
-                    <span className="flex items-center gap-2 font-semibold text-[#111111]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#20A85A]" />
-                      {row.label}
+                    <span className="flex items-center gap-2 font-semibold text-[#111111] min-w-0">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#20A85A] shrink-0" />
+                      <span className="truncate">{row.label}</span>
                     </span>
-                    <span className="font-mono text-[10px] text-[#666666]">
+                    <span className="font-mono text-[10px] text-[#666666] shrink-0">
                       {row.status}
                     </span>
                   </div>
@@ -96,7 +96,7 @@ export default function HomePostLaunchSection() {
             {/* Inverted Luminous Yellow-Green Funnel Diagram (Matching 00:45 - 00:47) */}
             <div className="relative h-56 rounded-2xl bg-[#F4F4F0] border border-black/6 p-5 flex flex-col items-center justify-between overflow-hidden">
               {/* Top Input Channel Nodes */}
-              <div className="relative z-10 flex items-center justify-center gap-2.5 sm:gap-4 w-full">
+              <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 w-full">
                 {["SEO", "Google Ads", "Meta Ads", "Content"].map((ch) => (
                   <span
                     key={ch}
@@ -113,13 +113,13 @@ export default function HomePostLaunchSection() {
                 style={{
                   clipPath: "polygon(0% 0%, 100% 0%, 60% 100%, 40% 100%)",
                   background:
-                    "linear-gradient(180deg, rgba(245,208,41,0.55) 0%, rgba(143,230,59,0.75) 100%)",
+                    "linear-gradient(180deg, rgba(143,230,59,0.65) 0%, rgba(32,168,90,0.85) 100%)",
                 }}
               />
 
               {/* Bottom Conversion Target Node */}
               <div className="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121313] text-white text-xs font-mono font-bold shadow-md">
-                <Target className="w-3.5 h-3.5 text-[#F5D029]" />
+                <Target className="w-3.5 h-3.5 text-[#8FE63B]" />
                 <span>QUALIFIED LEADS &amp; ROI</span>
                 <TrendingUp className="w-3.5 h-3.5 text-[#8FE63B]" />
               </div>
@@ -149,7 +149,7 @@ export default function HomePostLaunchSection() {
                   <Link
                     key={tag}
                     href="/services/digital-marketing"
-                    className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-[#F4F4F0] hover:bg-[#F5D029] text-[#111111] transition-colors"
+                    className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-[#F4F4F0] hover:bg-[#8FE63B] text-[#111111] transition-colors"
                   >
                     {tag}
                   </Link>

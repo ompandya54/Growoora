@@ -36,7 +36,7 @@ export function AboutHeroOrbScene({ pointerPos = { x: 0, y: 0 } }) {
       <ambientLight intensity={0.75} />
       <directionalLight position={[6, 8, 6]} intensity={2.0} color="#FFFFFF" />
       <directionalLight position={[-6, -4, -4]} intensity={1.6} color="#8FE63B" />
-      <pointLight position={[2, 2, 4]} intensity={2.5} color="#F5D029" distance={10} />
+      <pointLight position={[2, 2, 4]} intensity={2.5} color="#8FE63B" distance={10} />
       <pointLight position={[-2, -2, 3]} intensity={1.8} color="#20A85A" distance={8} />
 
       <Float speed={1.8} rotationIntensity={0.25} floatIntensity={0.45}>
@@ -56,8 +56,8 @@ export function AboutHeroOrbScene({ pointerPos = { x: 0, y: 0 } }) {
             <mesh scale={[1.08, 1.08, 1.08]}>
               <octahedronGeometry args={[0.92, 0]} />
               <meshStandardMaterial
-                color="#F5D029"
-                emissive="#F5D029"
+                color="#8FE63B"
+                emissive="#8FE63B"
                 emissiveIntensity={0.7}
                 wireframe
               />
@@ -79,8 +79,8 @@ export function AboutHeroOrbScene({ pointerPos = { x: 0, y: 0 } }) {
               <mesh>
                 <torusGeometry args={[1.52, 0.028, 16, 72]} />
                 <meshStandardMaterial
-                  color="#F5D029"
-                  emissive="#F5D029"
+                  color="#8FE63B"
+                  emissive="#8FE63B"
                   emissiveIntensity={1.1}
                 />
               </mesh>
@@ -88,7 +88,7 @@ export function AboutHeroOrbScene({ pointerPos = { x: 0, y: 0 } }) {
                 <sphereGeometry args={[0.09, 16, 16]} />
                 <meshStandardMaterial
                   color="#FFFFFF"
-                  emissive="#F5D029"
+                  emissive="#8FE63B"
                   emissiveIntensity={1.6}
                 />
               </mesh>
@@ -146,7 +146,7 @@ export function AboutHeroOrbScene({ pointerPos = { x: 0, y: 0 } }) {
         size={2.6}
         speed={0.45}
         opacity={0.7}
-        color="#F5D029"
+        color="#8FE63B"
       />
     </group>
   );
@@ -155,7 +155,7 @@ export function AboutHeroOrbScene({ pointerPos = { x: 0, y: 0 } }) {
 export function AboutMissionGlobeScene({ mode = "mission" }) {
   const globeRef = useRef(null);
   const orbitRef = useRef(null);
-  const accentColor = mode === "mission" ? "#F5D029" : "#8FE63B";
+  const accentColor = mode === "mission" ? "#8FE63B" : "#20A85A";
 
   useFrame((state, delta) => {
     if (globeRef.current) {
