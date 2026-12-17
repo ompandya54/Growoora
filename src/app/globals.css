@@ -246,3 +246,120 @@
 @media (prefers-reduced-motion: reduce) {
   .about-highlight { animation: none; }
 }
+
+/* About "What we do": detail blocks rise in one after another on each change */
+@keyframes about-swap {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.about-swap { animation: about-swap 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .about-swap { animation: none; }
+}
+
+/* About "Our story": wave crests on the rising green fill */
+@keyframes story-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.story-wave { animation: story-wave 7s linear infinite; }
+.story-wave-back { animation-duration: 11s; animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .story-wave { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Work page mock-ups. Base styles are the finished state, so with     */
+/* reduced motion (animation: none) every mock shows complete.         */
+/* Animations wait until their .reveal wrapper scrolls into view.      */
+/* ------------------------------------------------------------------ */
+.reveal:not(.is-in) .work-anim { animation-play-state: paused; }
+
+/* Printigo: receipt feeds out of the thermal printer */
+@keyframes work-print {
+  0% { transform: translateY(-100%); opacity: 1; }
+  45%, 88% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.work-print { animation: work-print 6s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+
+/* Floating status chips */
+@keyframes work-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.work-float { animation: work-float 4.5s ease-in-out infinite; }
+
+/* Aer Drone Films: slow aerial drift across the landscape */
+@keyframes work-pan {
+  from { transform: scale(1.18) translate(-5%, -4%); }
+  to { transform: scale(1.3) translate(4%, 3%); }
+}
+.work-pan { animation: work-pan 16s ease-in-out infinite alternate; }
+
+@keyframes work-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+.work-blink { animation: work-blink 1.2s steps(2, jump-none) infinite; }
+
+/* Reel progress bar */
+@keyframes work-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.work-progress { transform-origin: left; animation: work-progress 9s linear infinite; }
+
+/* Daily Iconic: posts land in the grid one by one */
+@keyframes work-tile {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+.work-tile { animation: work-tile 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes work-heart {
+  0%, 60%, 100% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.25); opacity: 1; }
+  82% { transform: scale(1); opacity: 1; }
+  95% { transform: scale(1); opacity: 0; }
+}
+.work-heart { animation: work-heart 3.6s ease-out infinite; }
+
+/* AI studio: prompt types itself, then results appear */
+@keyframes work-type {
+  0% { clip-path: inset(0 100% 0 0); }
+  20%, 100% { clip-path: inset(0 0 0 0); }
+}
+.work-type { animation: work-type 9s steps(48, end) infinite; }
+
+@keyframes work-result {
+  0%, 22% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  30%, 94% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+.work-result { animation: work-result 9s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+
+@keyframes work-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.work-shimmer { animation: work-shimmer 1.8s ease-in-out infinite; }
+
+/* dailyiconic.com mock: the store scrolls itself, pausing at the hero and the craft section */
+@keyframes work-scroll {
+  0%, 18% { transform: translateY(0); }
+  45%, 68% { transform: translateY(-46%); }
+  95%, 100% { transform: translateY(0); }
+}
+.work-scroll { animation: work-scroll 12s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+/* Skills ticker */
+@keyframes work-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.work-marquee { animation: work-marquee 38s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-anim, .work-marquee { animation: none !important; }
+}

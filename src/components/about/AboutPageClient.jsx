@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   aboutApproach,
@@ -101,7 +101,7 @@ function Eyebrow({ children, dark = false }) {
 
 function SectionHead({ eyebrow, title, intro, dark = false }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start">
       <Reveal className="lg:col-span-7 space-y-4">
         <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
         <h2 className="text-[clamp(1.9rem,4.6vw,3.4rem)] font-extrabold tracking-[-0.035em] leading-[1.04]">
@@ -111,7 +111,8 @@ function SectionHead({ eyebrow, title, intro, dark = false }) {
       {intro && (
         <Reveal
           delay={120}
-          className={`lg:col-span-5 space-y-3 text-sm sm:text-[15px] leading-relaxed ${
+          // lg:pt-9 skips the eyebrow so the first line sits level with the headline.
+          className={`lg:col-span-5 lg:pt-9 space-y-3 text-sm sm:text-[15px] leading-relaxed ${
             dark ? "text-white/65" : "text-[#555754]"
           }`}
         >
@@ -383,40 +384,66 @@ function WhoWeAre() {
 /* 3. Our story                                                        */
 /* ------------------------------------------------------------------ */
 
-// Green fills the story panel from the bottom up as it scrolls through the screen:
-// empty when the panel's top enters at the bottom of the screen, full just before
-// the panel's bottom gets there.
+// Green fills the story panel from the bottom up as it scrolls through the screen.
 function useScrollFill(panelRef, fillRef) {
   useEffect(() => {
     const panel = panelRef.current;
     const fill = fillRef.current;
     if (!panel || !fill) return;
+    const setLevel = (p) => fill.style.setProperty("--fill", p.toFixed(4));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      fill.style.transform = "scaleY(1)";
+      setLevel(1);
       return;
     }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
+
+    // Where the scroll says the level should be. The water line is placed on
+    // screen: it starts just below the lowest visible edge of the panel (the bottom
+    // of the screen, if the panel runs past it) and rises to the panel's top over
+    // about 90% of the panel's own height of scrolling, starting when the panel's
+    // top is 95% down the screen. So the wave stays in view while it rises,
+    // even when the panel is taller than the screen.
+    const target = () => {
       const rect = panel.getBoundingClientRect();
       const vh = window.innerHeight;
-      // Full green once the panel's bottom is 20% of the screen above the bottom edge.
-      const progress = (vh - rect.top) / Math.max(rect.height - vh * 0.2, 1);
-      fill.style.transform = `scaleY(${Math.min(Math.max(progress, 0), 1)})`;
+      const span = Math.max(rect.height * 0.9, vh * 0.6);
+      const raw = Math.min(Math.max((vh * 0.95 - rect.top) / span, 0), 1);
+      // Ease in: the water lingers low at first, then climbs faster.
+      const t = Math.pow(raw, 1.5);
+      // Start 60px below the visible edge so the wave crest rises into view.
+      const start = Math.min(rect.bottom, vh) + 60;
+      const waterLine = start + (rect.top - start) * t;
+      const p = (rect.bottom - waterLine) / rect.height;
+      return Math.min(Math.max(p, 0), 1);
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+
+    // The level glides toward the target instead of jumping with every scroll
+    // step, so it feels like liquid catching up rather than a bar on rails.
+    let level = target();
+    let frame = 0;
+    setLevel(level);
+    const tick = () => {
+      const goal = target();
+      level += (goal - level) * 0.09;
+      if (Math.abs(goal - level) < 0.0005) level = goal;
+      setLevel(level);
+      frame = level === goal ? 0 : requestAnimationFrame(tick);
     };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", wake);
     };
   }, [panelRef, fillRef]);
 }
+
+// Two looping wave crests (drawn twice side by side so they can scroll seamlessly).
+const WAVE_PATH =
+  "M0 20 C 100 4, 200 4, 300 20 S 500 36, 600 20 S 800 4, 900 20 S 1100 36, 1200 20 V 40 H 0 Z";
 
 function OurStory() {
   const panelRef = useRef(null);
@@ -433,12 +460,30 @@ function OurStory() {
           ref={panelRef}
           className="relative isolate overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#E9E9E2] border border-black/8 p-3 sm:p-6 lg:p-8"
         >
-          <div
-            ref={fillRef}
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 origin-bottom bg-[#8FE63B] will-change-transform"
-            style={{ transform: "scaleY(0)" }}
-          />
+          {/* Rising green with a moving wave on top. --fill (0-1) is set by useScrollFill.
+              The body is 40px taller than the panel so the wave can rise fully out of view. */}
+          <div ref={fillRef} aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none" style={{ "--fill": 0 }}>
+            <div
+              className="absolute inset-x-0 top-0 h-[calc(100%+40px)] will-change-transform"
+              style={{ transform: "translateY(calc((1 - var(--fill)) * 100% - var(--fill) * 40px))" }}
+            >
+              <svg
+                viewBox="0 0 1200 40"
+                preserveAspectRatio="none"
+                className="story-wave story-wave-back absolute -top-[38px] left-0 h-10 w-[200%] text-[#8FE63B]/45"
+              >
+                <path d={WAVE_PATH} fill="currentColor" />
+              </svg>
+              <svg
+                viewBox="0 0 1200 40"
+                preserveAspectRatio="none"
+                className="story-wave absolute -top-[30px] left-0 h-8 w-[200%] text-[#8FE63B]"
+              >
+                <path d={WAVE_PATH} fill="currentColor" />
+              </svg>
+              <div className="absolute inset-0 bg-[#8FE63B]" />
+            </div>
+          </div>
 
           <div className="relative grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
             {/* Line joining the stage badges (tablet and up) */}
@@ -492,31 +537,52 @@ function OurStory() {
 /* 4. What we do                                                       */
 /* ------------------------------------------------------------------ */
 
+// Each block of the detail panel rises in a little after the one above it.
+const swapIn = (step) => ({ className: "about-swap", style: { animationDelay: `${step * 60}ms` } });
+
 // `compact` drops the icon + title header: in the mobile accordion the row above already shows them.
 function PillarDetail({ pillar, compact = false }) {
   const Icon = PILLAR_ICONS[pillar.number] || Code2;
+  const head = swapIn(0);
+  const title = swapIn(1);
+  const desc = swapIn(compact ? 0 : 2);
+  const list = swapIn(compact ? 1 : 3);
+  const closing = swapIn(compact ? 3 : 5);
+  const cta = swapIn(compact ? 4 : 6);
   return (
-    <div key={pillar.number} className="contact-pop space-y-5">
-      <div className={compact ? "hidden" : "flex items-center gap-3"}>
-        <span className="w-12 h-12 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
-          <Icon className="w-5 h-5" />
-        </span>
-        <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#111111]/45">
-          Capability {pillar.number} / 08
-        </span>
-      </div>
-      {!compact && <h3 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">{pillar.title}</h3>}
-      <p className="text-sm sm:text-[15px] text-[#555754] leading-relaxed">{pillar.description}</p>
+    <div className="space-y-5">
+      {!compact && (
+        <div className={`flex items-center gap-3 ${head.className}`} style={head.style}>
+          <span className="w-12 h-12 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
+            <Icon className="w-5 h-5" />
+          </span>
+          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#111111]/45">
+            Capability {pillar.number} / 08
+          </span>
+        </div>
+      )}
+      {!compact && (
+        <h3 className={`text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] ${title.className}`} style={title.style}>
+          {pillar.title}
+        </h3>
+      )}
+      <p className={`text-sm sm:text-[15px] text-[#555754] leading-relaxed ${desc.className}`} style={desc.style}>
+        {pillar.description}
+      </p>
 
       <div>
-        <p className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#111111]/45 mb-3">
+        <p
+          className={`text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#111111]/45 mb-3 ${list.className}`}
+          style={list.style}
+        >
           {pillar.listTitle}
         </p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {pillar.items.map((item) => (
+          {pillar.items.map((item, i) => (
             <li
               key={item}
-              className="flex items-start gap-2.5 rounded-xl bg-[#F4F4F0] px-3.5 py-2.5 text-[13px] font-semibold text-[#111111]"
+              className="about-swap flex items-start gap-2.5 rounded-xl bg-[#F4F4F0] px-3.5 py-2.5 text-[13px] font-semibold text-[#111111]"
+              style={{ animationDelay: `${(compact ? 120 : 220) + i * 40}ms` }}
             >
               <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#20A85A]" strokeWidth={3} />
               {item}
@@ -526,17 +592,68 @@ function PillarDetail({ pillar, compact = false }) {
       </div>
 
       {pillar.closing && (
-        <p className="text-sm font-semibold text-[#111111] border-l-2 border-[#8FE63B] pl-4">{pillar.closing}</p>
+        <p
+          className={`text-sm font-semibold text-[#111111] border-l-2 border-[#8FE63B] pl-4 ${closing.className}`}
+          style={closing.style}
+        >
+          {pillar.closing}
+        </p>
       )}
 
-      <Link
-        href={pillar.slug ? `/services/${pillar.slug}` : "/contact"}
-        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#111111] hover:bg-[#8FE63B] text-white hover:text-[#111111] text-sm font-bold transition-colors"
-      >
-        {pillar.slug ? `Explore ${pillar.title}` : `Discuss ${pillar.title}`}
-        <ArrowUpRight className="w-4 h-4" />
-      </Link>
+      <div className={cta.className} style={cta.style}>
+        <Link
+          href={pillar.slug ? `/services/${pillar.slug}` : "/contact"}
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#111111] hover:bg-[#8FE63B] text-white hover:text-[#111111] text-sm font-bold transition-colors"
+        >
+          {pillar.slug ? `Explore ${pillar.title}` : `Discuss ${pillar.title}`}
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
+      </div>
     </div>
+  );
+}
+
+// Animates its height to match its content, so the panel grows/shrinks smoothly
+// when a service with more or fewer items is picked.
+function SmoothHeight({ children }) {
+  const outerRef = useRef(null);
+  const innerRef = useRef(null);
+  useEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+    const observer = new ResizeObserver(() => {
+      outer.style.height = `${inner.offsetHeight}px`;
+    });
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={outerRef} className="overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]">
+      <div ref={innerRef}>{children}</div>
+    </div>
+  );
+}
+
+// One row of the services index. `variant="on"` is the white-on-black look used
+// inside the sliding highlight; "off" is the normal row.
+function PillarRow({ pillar, variant }) {
+  const Icon = PILLAR_ICONS[pillar.number] || Code2;
+  const on = variant === "on";
+  return (
+    <>
+      <span className={`text-[11px] font-mono font-bold w-6 ${on ? "text-[#8FE63B]" : "text-[#111111]/40"}`}>
+        {pillar.number}
+      </span>
+      <span
+        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+          on ? "bg-[#8FE63B] text-[#111111]" : "bg-[#F4F4F0] text-[#111111] group-hover:bg-white"
+        }`}
+      >
+        <Icon className="w-4 h-4" />
+      </span>
+      <span className="flex-1 text-[15px] font-bold tracking-tight">{pillar.title}</span>
+    </>
   );
 }
 
@@ -544,6 +661,38 @@ function WhatWeDo() {
   // null = all collapsed on mobile; the desktop panel then shows the first one.
   const [activeNo, setActiveNo] = useState("01");
   const active = whatWeDo.pillars.find((p) => p.number === activeNo) || whatWeDo.pillars[0];
+  const listRef = useRef(null);
+  const overlayRef = useRef(null);
+  const overlayReady = useRef(false);
+
+  // Desktop: a black copy of the list, styled as "active", is clipped to the
+  // active row. Moving the clip slides the highlight, and any row it passes
+  // over is shown white-on-black instead of disappearing.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const overlay = overlayRef.current;
+    if (!list || !overlay) return;
+    const place = () => {
+      const btn = list.querySelector(`[data-pillar="${active.number}"]`);
+      if (!btn) return;
+      const top = btn.offsetTop;
+      const bottom = list.offsetHeight - top - btn.offsetHeight;
+      overlay.style.clipPath = `inset(${top}px 0px ${bottom}px 0px)`;
+    };
+    if (!overlayReady.current) {
+      overlay.style.transition = "none";
+      place();
+      requestAnimationFrame(() => {
+        overlay.style.transition = "";
+        overlayReady.current = true;
+      });
+    } else {
+      place();
+    }
+    const observer = new ResizeObserver(place);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [active.number]);
 
   return (
     <section className="py-16 sm:py-24 bg-white border-y border-black/10">
@@ -552,57 +701,72 @@ function WhatWeDo() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Index list (accordion on mobile) */}
-          <Reveal className="lg:col-span-5 rounded-[24px] border border-black/10 overflow-hidden divide-y divide-black/10">
-            {whatWeDo.pillars.map((pillar) => {
-              const Icon = PILLAR_ICONS[pillar.number] || Code2;
-              const isActive = activeNo === pillar.number;
-              return (
-                <div key={pillar.number}>
-                  <button
-                    type="button"
-                    aria-expanded={isActive}
-                    onClick={() => setActiveNo((cur) => (cur === pillar.number ? null : pillar.number))}
-                    className={`group w-full flex items-center gap-4 px-4 sm:px-5 py-4 text-left transition-colors duration-300 cursor-pointer ${
-                      isActive ? "bg-[#111111] text-white" : "bg-white hover:bg-[#F4F4F0]"
-                    }`}
-                  >
-                    <span
-                      className={`text-[11px] font-mono font-bold w-6 ${isActive ? "text-[#8FE63B]" : "text-[#111111]/40"}`}
-                    >
-                      {pillar.number}
-                    </span>
-                    <span
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                        isActive ? "bg-[#8FE63B] text-[#111111]" : "bg-[#F4F4F0] text-[#111111] group-hover:bg-white"
+          <Reveal className="lg:col-span-5 rounded-[24px] border border-black/10 overflow-hidden bg-white">
+            <div ref={listRef} className="relative divide-y divide-black/10">
+              {whatWeDo.pillars.map((pillar) => {
+                const isActive = activeNo === pillar.number;
+                return (
+                  <div key={pillar.number}>
+                    <button
+                      type="button"
+                      data-pillar={pillar.number}
+                      aria-expanded={isActive}
+                      onClick={() => {
+                        // Tapping the open row again collapses it, but only in the mobile accordion.
+                        const isMobile = window.matchMedia("(max-width: 1023px)").matches;
+                        setActiveNo((cur) => (cur === pillar.number && isMobile ? null : pillar.number));
+                      }}
+                      className={`group w-full flex items-center gap-4 px-4 sm:px-5 py-4 text-left transition-colors duration-300 cursor-pointer text-[#111111] hover:bg-[#F4F4F0] ${
+                        isActive ? "max-lg:bg-[#111111] max-lg:text-white max-lg:hover:bg-[#111111]" : ""
                       }`}
                     >
-                      <Icon className="w-4 h-4" />
-                    </span>
-                    <span className="flex-1 text-[15px] font-bold tracking-tight">{pillar.title}</span>
-                    <Plus
-                      className={`w-4 h-4 shrink-0 transition-transform duration-300 lg:hidden ${isActive ? "rotate-45" : ""}`}
-                    />
-                    <ArrowRight
-                      className={`hidden lg:block w-4 h-4 shrink-0 transition-all duration-300 ${
-                        isActive ? "opacity-100 translate-x-0 text-[#8FE63B]" : "opacity-0 -translate-x-2"
-                      }`}
-                    />
-                  </button>
-                  {/* Mobile / tablet: details open right under the row */}
-                  {isActive && (
-                    <div className="lg:hidden px-4 sm:px-6 py-6 bg-white">
-                      <PillarDetail pillar={pillar} compact />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                      {/* Mobile shows the active look directly; desktop uses the sliding overlay */}
+                      <span className={`contents ${isActive ? "max-lg:hidden" : ""}`}>
+                        <PillarRow pillar={pillar} variant="off" />
+                      </span>
+                      {isActive && (
+                        <span className="contents lg:hidden">
+                          <PillarRow pillar={pillar} variant="on" />
+                        </span>
+                      )}
+                      <Plus
+                        className={`w-4 h-4 shrink-0 transition-transform duration-300 lg:hidden ${isActive ? "rotate-45" : ""}`}
+                      />
+                    </button>
+                    {/* Mobile / tablet: details open right under the row */}
+                    {isActive && (
+                      <div className="lg:hidden px-4 sm:px-6 py-6 bg-white">
+                        <PillarDetail pillar={pillar} compact />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {/* Desktop sliding highlight (see the layout effect above) */}
+              <div
+                ref={overlayRef}
+                aria-hidden="true"
+                className="hidden lg:block absolute inset-0 bg-[#111111] text-white divide-y divide-white/10 pointer-events-none transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.25,1)]"
+              >
+                {whatWeDo.pillars.map((pillar) => (
+                  <div key={pillar.number} className="flex items-center gap-4 px-4 sm:px-5 py-4">
+                    <PillarRow pillar={pillar} variant="on" />
+                    <ArrowRight className="w-4 h-4 shrink-0 text-[#8FE63B]" />
+                  </div>
+                ))}
+              </div>
+            </div>
           </Reveal>
 
-          {/* Desktop: details panel stays in view while browsing the list */}
+          {/* Desktop: details panel; content re-animates and the height eases on each change */}
           <div className="hidden lg:block lg:col-span-7 lg:sticky lg:top-28">
-            <div className="rounded-[28px] bg-white border border-black/10 p-8 xl:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.06)]">
-              <PillarDetail key={active.number} pillar={active} />
+            <div className="rounded-[28px] bg-white border border-black/10 shadow-[0_24px_60px_rgba(0,0,0,0.06)]">
+              <SmoothHeight>
+                <div className="p-8 xl:p-10">
+                  <PillarDetail key={active.number} pillar={active} />
+                </div>
+              </SmoothHeight>
             </div>
           </div>
         </div>

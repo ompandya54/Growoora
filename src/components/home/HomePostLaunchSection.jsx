@@ -133,9 +133,9 @@ export default function HomePostLaunchSection() {
                 Marketing Strategy
               </h3>
               <p className="text-xs sm:text-sm text-[#555754] mt-2 leading-relaxed">
-                A strategy built for your product, goals and budget. No
-                templates — combining SEO, Social Media, Google Ads, Meta Ads
-                &amp; Content.
+                A strategy built for your product, goals and budget, combining
+                SEO, social media, Google Ads, Meta Ads and content. Reports on
+                leads, sales and ROI, not just impressions.
               </p>
 
               <div className="flex flex-wrap gap-2 mt-4">

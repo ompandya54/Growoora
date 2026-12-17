@@ -128,10 +128,10 @@ export default function Footer() {
             <Link href="/services" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               Services
             </Link>
-            <Link href="/#work" className="text-white/80 hover:text-[#8FE63B] transition-colors">
+            <Link href="/work" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               Work
             </Link>
-            <Link href="/#process" className="text-white/80 hover:text-[#8FE63B] transition-colors">
+            <Link href="/process" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               Process
             </Link>
             <Link href="/about" className="text-white/80 hover:text-[#8FE63B] transition-colors">

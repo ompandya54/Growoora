@@ -54,8 +54,8 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "Work", href: "/#work" },
-    { name: "Process", href: "/#process" },
+    { name: "Work", href: "/work" },
+    { name: "Process", href: "/process" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
@@ -64,6 +64,8 @@ export default function Navbar() {
   const isAboutActive = pathname?.startsWith("/about");
   const isHomeActive = pathname === "/";
   const isContactActive = pathname?.startsWith("/contact");
+  const isProcessActive = pathname?.startsWith("/process");
+  const isWorkActive = pathname?.startsWith("/work");
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-5 px-3 sm:px-4 transition-all duration-300 pointer-events-none">
@@ -101,7 +103,9 @@ export default function Navbar() {
                 (link.href === "/" && isHomeActive) ||
                 (link.href === "/services" && isServicesActive) ||
                 (link.href === "/about" && isAboutActive) ||
-                (link.href === "/contact" && isContactActive);
+                (link.href === "/contact" && isContactActive) ||
+                (link.href === "/process" && isProcessActive) ||
+                (link.href === "/work" && isWorkActive);
 
               return (
                 <Link
@@ -169,7 +173,9 @@ export default function Navbar() {
                 (link.href === "/" && isHomeActive) ||
                 (link.href === "/services" && isServicesActive) ||
                 (link.href === "/about" && isAboutActive) ||
-                (link.href === "/contact" && isContactActive);
+                (link.href === "/contact" && isContactActive) ||
+                (link.href === "/process" && isProcessActive) ||
+                (link.href === "/work" && isWorkActive);
               return (
                 <Link
                   key={link.name}

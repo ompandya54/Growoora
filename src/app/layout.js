@@ -2,13 +2,23 @@ import "./globals.css";
 import CustomCursor from "@/components/common/CustomCursor";
 
 export const metadata = {
-  title: "Growoora — Creative Technology & Digital Growth Studio",
-  description: "We build digital products, high-performance web applications, powerful brand identities, and measurable growth engines.",
-  keywords: ["Digital Growth Agency", "Web Development", "App Development", "SEO", "Digital Marketing", "Branding", "UI UX Design", "Three.js Agency"],
+  title: "Growoora | IT & Digital Marketing Agency – Build, Rank, Grow",
+  description:
+    "Growoora builds websites, apps and AI tools, then markets them with SEO, ads and social media. One team for technology and growth. Get a free growth plan.",
+  keywords: [
+    "IT and digital marketing agency",
+    "web development company",
+    "SEO services",
+    "PPC management",
+    "social media marketing",
+    "app development",
+    "AI automation",
+    "GEO / AI search optimization",
+  ],
   authors: [{ name: "Growoora Team" }],
   openGraph: {
-    title: "Growoora — Digital Growth Studio",
-    description: "We build. We market. We grow.",
+    title: "Growoora | IT & Digital Marketing Agency – Build, Rank, Grow",
+    description: "We build your digital business. Then we grow it.",
     url: "https://growoora.com",
     siteName: "Growoora",
     locale: "en_US",

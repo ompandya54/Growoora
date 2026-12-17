@@ -65,8 +65,8 @@ export default function HomeWorkFolderSection() {
 
           <div className="md:col-span-6 md:pl-8 flex flex-col items-start gap-3.5">
             <p className="text-sm sm:text-base text-[#555754] leading-relaxed max-w-md">
-              Plus design explorations that show how we think. Every card opens
-              a full case study.
+              A billing app live on Google Play, a streetwear store we built,
+              and Instagram brands we grow. Open a card for the details.
             </p>
             <button
               type="button"

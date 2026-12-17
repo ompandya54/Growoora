@@ -21,7 +21,7 @@ const JOURNEY_NODES = [
   {
     id: "01",
     title: "Understand & Plan",
-    desc: "We understand your business, goals, target audience, and build a practical execution roadmap.",
+    desc: "We study your business, competitors and customers, then plan a roadmap with timelines, budget and KPIs.",
     icon: Lightbulb,
     posClass: "md:top-[8%] md:right-[10%]",
   },
@@ -49,7 +49,7 @@ const JOURNEY_NODES = [
   {
     id: "05",
     title: "Launch & Improve",
-    desc: "Smooth production deployment followed by maintenance, updates, and compounding optimization.",
+    desc: "We launch, then test, improve and scale what works, with a simple monthly report on leads, sales and ROI.",
     icon: Rocket,
     posClass: "md:bottom-[6%] md:left-[14%]",
   },
@@ -180,12 +180,13 @@ export default function HomeProcessJourneySection() {
           </h2>
 
           <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-            Our structured 7-stage approach keeps business requirements, design,
-            and technical execution connected from day one.
+            From first call to real growth: we study your business, plan the
+            roadmap and KPIs, build and launch with weekly updates, then report
+            every month on leads, sales and ROI.
           </p>
 
           <Link
-            href="/services#approach"
+            href="/process"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[#8FE63B] transition-colors pt-1"
           >
             <span>See how we work</span>

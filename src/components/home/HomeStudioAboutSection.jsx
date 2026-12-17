@@ -94,14 +94,14 @@ export default function HomeStudioAboutSection() {
             </h2>
 
             <p className="text-base sm:text-lg font-bold text-[#111111]">
-              More Than a Service Provider. A Partner in Your Digital Journey.
+              IT + Digital Marketing, Under One Roof.
             </p>
 
             <p className="text-sm sm:text-base text-[#555754] leading-relaxed max-w-xl">
-              6+ digital disciplines across software development, web &amp;
-              mobile apps, UI/UX design, AI automation, cloud engineering, and
-              digital marketing. You work directly with senior builders from the
-              first call to launch day.
+              Most businesses hire one company to build the website and another
+              to market it, and then nobody owns the result. At Growoora our
+              developers and marketers sit on the same team, follow the same plan
+              and answer to one number: your growth.
             </p>
 
             {/* Dual CTA Pills */}

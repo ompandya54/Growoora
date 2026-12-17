@@ -79,18 +79,14 @@ const SHOWCASE_CARDS = [
   },
 ];
 
-const PARTNER_LOGOS = [
-  { name: "AURA", shape: "circle" },
-  { name: "NEXUS", shape: "diamond" },
-  { name: "HYPERION", shape: "square" },
-  { name: "VORTEX", shape: "triangle" },
+// Real brands we've worked with. Listed twice so the strip is long enough to loop.
+const REAL_CLIENTS = [
   { name: "PRINTIGO", shape: "ring" },
-  { name: "SCALEFLOW", shape: "bars" },
-  { name: "LUMINA AI", shape: "spark" },
-  { name: "KINETIC", shape: "hex" },
-  { name: "VERDANT", shape: "leaf" },
-  { name: "PRISM LABS", shape: "split" },
+  { name: "ICONIC CLOTHS", shape: "square" },
+  { name: "DAILY ICONIC", shape: "diamond" },
+  { name: "AER DRONE FILMS", shape: "triangle" },
 ];
+const PARTNER_LOGOS = [...REAL_CLIENTS, ...REAL_CLIENTS];
 
 function PartnerGlyph({ shape }) {
   switch (shape) {
@@ -374,8 +370,9 @@ export default function HomeHeroSection({ ready = true }) {
           {/* 3. Centered Subtitle + Dual Pill CTAs */}
           <div className="max-w-xl mx-auto px-4 sm:px-6 text-center">
             <p className="text-[clamp(0.82rem,1vw,1rem)] text-[#555754] leading-relaxed font-medium">
-              We design and build websites, apps, SaaS and custom software, from
-              idea to launch. Built to rank on Google and bring you customers.
+              Growoora designs websites, apps and AI tools, then fills them with
+              customers through SEO, paid ads and social media. One team, one
+              plan, one report, and growth you can measure every month.
             </p>
 
             <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -383,17 +380,17 @@ export default function HomeHeroSection({ ready = true }) {
                 href="#contact"
                 className="group inline-flex items-center gap-2.5 pl-4 sm:pl-5 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
               >
-                <span>Book a free call</span>
+                <span>Get your free growth plan</span>
                 <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
                   <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </span>
               </a>
 
               <a
-                href="#work"
+                href="/work"
                 className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white hover:bg-black/5 text-[#111111] border border-black/10 text-xs sm:text-sm font-semibold shadow-2xs transition-all"
               >
-                <span>View our work</span>
+                <span>See our work</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>

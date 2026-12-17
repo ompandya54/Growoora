@@ -116,8 +116,8 @@ export default function HomeFinalCtaSection() {
           </h2>
 
           <p className="max-w-md mx-auto text-xs sm:text-sm text-white/65 leading-relaxed mt-5">
-            Book a free discovery call. No commitment. We reply within 24
-            hours.
+            Tell us about your business. We&apos;ll reply within 24 hours with
+            ideas you can use, whether or not you hire us.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

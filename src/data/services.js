@@ -1771,66 +1771,66 @@ export const whyChooseGrowoora = {
   ],
 };
 
+// Home page FAQ. Answers follow the SEO homepage brief; bracketed placeholders
+// from the brief (prices, country list, setup period) are left out until confirmed.
 export const servicesFaq = [
   {
     number: "01",
-    question: "What services does Growoora provide?",
+    question: "What services does Growoora offer?",
     answer:
-      "Growoora offers software development, web development, mobile application development, UI/UX design, AI and machine learning, cloud and DevOps, and digital marketing services.",
+      "We offer website and app development, SEO, AI search optimization, Google and Meta ads, social media marketing, content, and AI automation. You can hire us for one service or a complete growth package.",
   },
   {
     number: "02",
+    question: "How much do your services cost?",
+    answer:
+      "It depends on your goals and scope. Ad spend is separate. You'll get a clear, fixed quote after a free consultation.",
+  },
+  {
+    number: "03",
+    question: "How soon will I see results?",
+    answer:
+      "Paid ads can bring leads within 1–2 weeks. SEO usually shows steady growth in 3–6 months. Website and app timelines depend on scope, and you'll get an estimated timeline with your quote.",
+  },
+  {
+    number: "04",
+    question: "Do you work with small businesses and startups?",
+    answer:
+      "Yes. We have plans for startups, small businesses and larger companies, and we scale the work as you grow.",
+  },
+  {
+    number: "05",
+    question: "Do you work with clients outside India?",
+    answer:
+      "Yes. We work with clients outside India over video calls, shared dashboards and regular updates in your time zone.",
+  },
+  {
+    number: "06",
+    question: "Will I own my website and ad accounts?",
+    answer: "Always. Your code, domain, ad accounts, content and data belong to you.",
+  },
+  {
+    number: "07",
+    question: "Is there a long-term contract?",
+    answer: "No. Our marketing plans run month to month after an initial setup period.",
+  },
+  {
+    number: "08",
     question: "Can you develop software based on our specific business requirements?",
     answer:
       "Yes. We can plan and develop customized software based on your workflows, required features, business objectives and technical requirements.",
   },
   {
-    number: "03",
-    question: "Do you work with startups and established businesses?",
-    answer:
-      "Yes. We can discuss projects for startups, small and medium-sized businesses and established organizations. The recommended approach depends on the project's scope and requirements.",
-  },
-  {
-    number: "04",
-    question: "How much does it cost to develop a website, application or software?",
-    answer:
-      "Project costs depend on complexity, functionality, design requirements, integrations, technologies and development effort. After understanding your requirements, we can prepare a project-specific estimate.",
-  },
-  {
-    number: "05",
-    question: "How long does a development project take?",
-    answer:
-      "Timelines depend on the scope and complexity of the project. A basic business website, an MVP and a complex enterprise application have different development requirements. We establish an estimated timeline after project assessment.",
-  },
-  {
-    number: "06",
-    question: "Can you redesign or improve our existing website or application?",
-    answer:
-      "Yes. We can assess your existing digital product and discuss improvements involving design, functionality, performance, integrations and technical structure.",
-  },
-  {
-    number: "07",
+    number: "09",
     question: "Do you provide maintenance after project completion?",
     answer:
       "Yes. We can discuss ongoing maintenance, technical support, bug fixes, updates and feature enhancements based on your requirements and support agreement.",
   },
   {
-    number: "08",
-    question: "Can you work with our existing development team?",
-    answer:
-      "Yes. Depending on the project, we can discuss collaboration, specific development requirements, integrations and additional technical support.",
-  },
-  {
-    number: "09",
-    question: "Do you provide digital marketing for newly launched businesses?",
-    answer:
-      "Yes. We can help with SEO, social media marketing, Google Ads, Meta Ads, performance marketing and content marketing based on your target audience and business goals.",
-  },
-  {
     number: "10",
     question: "How do we get started with Growoora?",
     answer:
-      "Simply contact our team and share your business requirements, project idea or marketing goals. We will discuss your needs, evaluate the scope and suggest suitable next steps.",
+      "Tell us about your business. We'll reply within 24 hours with ideas you can use, whether or not you hire us.",
   },
 ];
 
