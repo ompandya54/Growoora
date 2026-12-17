@@ -6,7 +6,19 @@ import Footer from "@/components/common/Footer";
 import ServicePillarShowcase from "@/components/services/ServicePillarShowcase";
 import { ServicesContactBlock } from "@/components/services/ServicesExtras";
 import { servicesData } from "@/data/services";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, ORG_ID, pageMetadata, SITE_URL } from "@/lib/seo";
+import JsonLd from "@/components/common/JsonLd";
+
+// Search-friendly page titles: what people type into Google for each service.
+const LOCAL_TITLES = {
+  "software-development": "Custom Software Development Company in Gandhinagar",
+  "web-development": "Web Development Company in Gandhinagar",
+  "app-development": "Mobile App Development Company in Gandhinagar",
+  "ui-ux-design": "UI/UX Design Agency in Gandhinagar",
+  "ai-machine-learning": "AI & Machine Learning Development in Gandhinagar",
+  "cloud-devops": "Cloud & DevOps Services in Gandhinagar",
+  "digital-marketing": "Digital Marketing Agency in Gandhinagar",
+};
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -25,11 +37,16 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const local = LOCAL_TITLES[service.slug] || `${service.title} Services in Gandhinagar`;
   return pageMetadata({
-    title: `${service.title} Services | Growoora`,
+    title: `${local} | Growoora`,
     description: service.subtitle,
     path: `/services/${service.slug}`,
-    keywords: [service.title.toLowerCase(), `${service.title.toLowerCase()} company`],
+    keywords: [
+      `${service.title.toLowerCase()} company in Gandhinagar`,
+      `${service.title.toLowerCase()} Gujarat`,
+      `${service.title.toLowerCase()} services India`,
+    ],
   });
 }
 
@@ -47,8 +64,33 @@ export default async function ServiceDetailPage({ params }) {
   const nextService =
     servicesData[(currentIndex + 1) % servicesData.length];
 
+  const local = LOCAL_TITLES[service.slug] || `${service.title} Services in Gandhinagar`;
+
   return (
     <div className="relative flex flex-col min-h-screen bg-[#F4F3ED] text-[#0F1D07]">
+      <JsonLd
+        nodes={[
+          {
+            "@type": "Service",
+            "@id": `${SITE_URL}/services/${service.slug}#service`,
+            name: local,
+            serviceType: service.title,
+            description: service.subtitle,
+            url: `${SITE_URL}/services/${service.slug}`,
+            provider: { "@id": ORG_ID },
+            areaServed: [
+              { "@type": "City", name: "Gandhinagar" },
+              { "@type": "State", name: "Gujarat" },
+              { "@type": "Country", name: "India" },
+            ],
+          },
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]),
+        ]}
+      />
       <Navbar />
       <main className="flex-1 pt-24 sm:pt-36 pb-16 sm:pb-32">
         <div className="max-w-[1880px] mx-auto px-3.5 sm:px-6 md:px-10 lg:px-12 space-y-8 sm:space-y-14">

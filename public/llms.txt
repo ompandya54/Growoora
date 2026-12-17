@@ -1,0 +1,33 @@
+# Growoora
+
+> Growoora is an IT and digital marketing company based in Gandhinagar, Gujarat, India. We build websites, mobile apps, custom software and AI tools, then grow them with SEO, AI search optimization, Google and Meta ads and social media marketing. We also make Printigo, an offline-first POS billing app for Android.
+
+- Website: https://www.growoora.com
+- Location: Gandhinagar, Gujarat, India (serving Gandhinagar, Ahmedabad, all of Gujarat and clients across India)
+- Phone: +91 7016653952
+- Email: growoora.info@gmail.com
+
+## Services
+
+- [Web Development](https://www.growoora.com/services/web-development): business websites, e-commerce stores and web applications
+- [App Development](https://www.growoora.com/services/app-development): Android and iOS apps, native or cross-platform
+- [Software Development](https://www.growoora.com/services/software-development): custom software, SaaS, ERP and CRM
+- [UI/UX Design](https://www.growoora.com/services/ui-ux-design): website and mobile app interface design
+- [AI & Machine Learning](https://www.growoora.com/services/ai-machine-learning): AI automation, chatbots and AI integrations
+- [Cloud & DevOps](https://www.growoora.com/services/cloud-devops): cloud setup, deployment and operations
+- [Digital Marketing](https://www.growoora.com/services/digital-marketing): SEO, AI search optimization (GEO), Google Ads, Meta Ads, social media and content marketing
+- [Growoora in Gandhinagar](https://www.growoora.com/gandhinagar): local web development, app development and digital marketing services
+
+## Products
+
+- [Printigo](https://www.growoora.com/printigo): offline-first POS billing app for Android. Turns a phone into a point of sale for shops, cafés and restaurants; prints GST-ready bills on 58 mm and 80 mm Bluetooth ESC/POS thermal printers; WhatsApp PDF bills and UPI QR; Khata / Udhar ledger; daily sales analytics; Google Drive backup and Excel import/export. Free download with a 15-day free trial on Google Play: https://play.google.com/store/apps/details?id=com.growoora.printigo
+
+## Work
+
+- [Our work](https://www.growoora.com/work): Printigo (Android app, live on Google Play); dailyiconic.com, the e-commerce store for ICONIC CLOTHS, a streetwear label from Gandhinagar; Instagram marketing for Daily Iconic and Aer Drone Films; AI product marketing
+
+## Company
+
+- [About](https://www.growoora.com/about)
+- [Process](https://www.growoora.com/process): discover, strategy, design, development, testing and launch, support and growth
+- [Contact](https://www.growoora.com/contact): free growth plan, reply within 24 hours

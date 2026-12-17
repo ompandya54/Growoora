@@ -29,7 +29,7 @@ export const workCases = [
       "Google Drive backup and Excel import / export",
     ],
     tags: ["Works offline", "WhatsApp PDF bills", "UPI QR on receipts", "Daily sales analytics"],
-    link: { label: "View on Google Play", href: "https://play.google.com/store/apps/details?id=com.growoora.printigo" },
+    link: { label: "Explore the Printigo POS app", href: "/printigo" },
   },
   {
     id: "dailyiconic-web",

@@ -5,9 +5,9 @@ import Footer from "@/components/common/Footer";
 import ContactPageClient from "@/components/contact/ContactPageClient";
 
 export const metadata = pageMetadata({
-  title: "Contact Growoora | Get a Free Growth Plan",
+  title: "Contact Growoora, Gandhinagar | Get a Free Growth Plan",
   description:
-    "Tell us about your website, app, software, AI or marketing project. Share a short brief and Growoora will reply within 24 hours.",
+    "Contact Growoora in Gandhinagar, Gujarat for your website, app, software, AI or marketing project. Share a short brief and we reply within 24 hours.",
   path: "/contact",
   keywords: ["contact Growoora", "free growth plan", "hire web developers"],
 });

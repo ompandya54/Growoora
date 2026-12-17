@@ -17,6 +17,12 @@ export const metadata = {
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
+  // Search Console / Bing Webmaster verification. Set these env vars on Vercel
+  // (or verify through DNS instead); empty values render nothing.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export default function RootLayout({ children }) {

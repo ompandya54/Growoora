@@ -6,7 +6,7 @@ import GrowooraLogo from "../common/GrowooraLogo";
 import {
   ArrowRight,
   ArrowUpRight,
-  Globe,
+  MapPin,
   Mail,
   Phone,
 } from "lucide-react";
@@ -99,9 +99,9 @@ export default function HomeStudioAboutSection() {
 
             <p className="text-sm sm:text-base text-[#555754] leading-relaxed max-w-xl">
               Most businesses hire one company to build the website and another
-              to market it, and then nobody owns the result. At Growoora our
-              developers and marketers sit on the same team, follow the same plan
-              and answer to one number: your growth.
+              to market it, and then nobody owns the result. At Growoora, from
+              Gandhinagar, our developers and marketers sit on the same team,
+              follow the same plan and answer to one number: your growth.
             </p>
 
             {/* Dual CTA Pills */}
@@ -127,15 +127,10 @@ export default function HomeStudioAboutSection() {
 
             {/* Direct Contact Icons */}
             <div className="flex flex-wrap items-center gap-4 pt-3 text-xs font-mono text-[#555754]">
-              <a
-                href="https://growoora.info"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#111111] transition-colors"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                <span>growoora.info</span>
-              </a>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Gandhinagar, Gujarat, India</span>
+              </span>
               <a
                 href="mailto:growoora.info@gmail.com"
                 className="inline-flex items-center gap-1.5 hover:text-[#111111] transition-colors"

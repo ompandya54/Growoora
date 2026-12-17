@@ -147,16 +147,14 @@ export default function Footer() {
             <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1">
               CONNECT
             </span>
+            <Link href="/printigo" className="text-white/80 hover:text-[#8FE63B] transition-colors">
+              Printigo POS App
+            </Link>
+            <Link href="/gandhinagar" className="text-white/80 hover:text-[#8FE63B] transition-colors">
+              Growoora Gandhinagar
+            </Link>
             <a
-              href="https://growoora.info"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/80 hover:text-[#8FE63B] transition-colors"
-            >
-              growoora.info ↗
-            </a>
-            <a
-              href="https://instagram.com"
+              href="https://instagram.com/growoora.info"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/80 hover:text-[#8FE63B] transition-colors"
@@ -164,7 +162,7 @@ export default function Footer() {
               Instagram ↗
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/growoora-info/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/80 hover:text-[#8FE63B] transition-colors"
@@ -193,6 +191,7 @@ export default function Footer() {
             >
               +91 7016653952
             </a>
+            <span className="text-xs text-white/55">Gandhinagar, Gujarat, India</span>
             <Link
               href="/contact"
               className="mt-1 group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs font-bold transition-all"

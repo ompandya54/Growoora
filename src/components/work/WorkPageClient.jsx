@@ -110,7 +110,7 @@ function Chip({ icon: Icon, children, className = "", delay = "0s" }) {
  * Dark stage for each mock-up. On desktop it tilts toward the cursor with a
  * soft lime glare, which gives the flat mock-ups real depth.
  */
-function TiltStage({ children }) {
+export function TiltStage({ children }) {
   const ref = useRef(null);
   const glare = useRef(null);
   const enabled = useRef(false);
@@ -169,7 +169,7 @@ const QR = Array.from({ length: 81 }, (_, i) => {
   return finder || ((x * 7 + y * 13 + x * y) % 3 === 0);
 });
 
-function PrintigoVisual() {
+export function PrintigoVisual() {
   return (
     <div className="relative w-[292px] sm:w-[360px] h-[420px] sm:h-[490px]">
       <Phone className="absolute left-0 top-0" screen="bg-[#F6F7F4]">

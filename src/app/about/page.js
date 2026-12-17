@@ -5,9 +5,9 @@ import Footer from "@/components/common/Footer";
 import AboutPageClient from "@/components/about/AboutPageClient";
 
 export const metadata = pageMetadata({
-  title: "About Growoora | IT & Digital Marketing Agency, India",
+  title: "About Growoora | IT & Digital Marketing Company, Gandhinagar",
   description:
-    "Meet Growoora, an IT and digital marketing team that builds websites, apps, software and AI tools, then helps them grow. Our story, mission, values and approach.",
+    "Meet Growoora, an IT and digital marketing company in Gandhinagar, Gujarat that builds websites, apps, software and AI tools, then helps them grow.",
   path: "/about",
   keywords: ["about Growoora", "digital agency India"],
 });

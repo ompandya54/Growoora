@@ -5,7 +5,7 @@ import Footer from "@/components/common/Footer";
 import ServicesHubClient from "@/components/services/ServicesHubClient";
 
 export const metadata = pageMetadata({
-  title: "Web, App, SEO, Marketing & AI Services | Growoora",
+  title: "IT & Digital Marketing Services in Gandhinagar | Growoora",
   description:
     "Custom software, websites and e-commerce, Android, iOS and Flutter apps, UI/UX design, AI and machine learning, cloud and DevOps, and digital marketing from one team.",
   path: "/services",
