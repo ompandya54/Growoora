@@ -1,10 +1,42 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import GrowooraLogo from "./GrowooraLogo";
+import useMagnetic from "./useMagnetic";
 import { ArrowUpRight, Globe, Menu, X } from "lucide-react";
+
+// Desktop "Book a free call" pill that is pulled toward the cursor.
+// The pill, its label and its arrow move by different amounts for a layered feel.
+function MagneticCta() {
+  const btnRef = useRef(null);
+  const labelRef = useRef(null);
+  const arrowRef = useRef(null);
+  const magnetic = useMagnetic([
+    { ref: btnRef, x: 0.35, y: 0.45 },
+    { ref: labelRef, x: 0.12, y: 0.15 },
+    { ref: arrowRef, x: 0.22, y: 0.25 },
+  ]);
+
+  return (
+    <Link
+      ref={btnRef}
+      href="/contact"
+      {...magnetic}
+      className="group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs font-bold tracking-tight transition-[background-color,box-shadow,scale] duration-200 shadow-xs hover:shadow-[0_8px_20px_rgba(143,230,59,0.45)] active:scale-95 will-change-transform"
+    >
+      <span ref={labelRef} className="inline-block">
+        Book a free call
+      </span>
+      <span ref={arrowRef} className="inline-block">
+        <span className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -25,12 +57,13 @@ export default function Navbar() {
     { name: "Work", href: "/#work" },
     { name: "Process", href: "/#process" },
     { name: "About", href: "/about" },
-    { name: "Contact", href: "/#contact" },
+    { name: "Contact", href: "/contact" },
   ];
 
   const isServicesActive = pathname?.startsWith("/services");
   const isAboutActive = pathname?.startsWith("/about");
   const isHomeActive = pathname === "/";
+  const isContactActive = pathname?.startsWith("/contact");
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-5 px-3 sm:px-4 transition-all duration-300 pointer-events-none">
@@ -67,7 +100,8 @@ export default function Navbar() {
               const active =
                 (link.href === "/" && isHomeActive) ||
                 (link.href === "/services" && isServicesActive) ||
-                (link.href === "/about" && isAboutActive);
+                (link.href === "/about" && isAboutActive) ||
+                (link.href === "/contact" && isContactActive);
 
               return (
                 <Link
@@ -96,27 +130,19 @@ export default function Navbar() {
               <Globe className="w-3.5 h-3.5" />
             </Link>
 
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs font-bold tracking-tight transition-all shadow-xs active:scale-95"
-            >
-              <span>Book a free call</span>
-              <span className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </span>
-            </a>
+            <MagneticCta />
           </div>
 
           {/* Mobile Right: Compact Call Pill + Hamburger */}
           <div className="flex md:hidden items-center gap-1.5">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#8FE63B] text-[#111111] text-[11px] font-bold"
             >
               <span>Call</span>
               <ArrowUpRight className="w-3 h-3" />
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -142,7 +168,8 @@ export default function Navbar() {
               const active =
                 (link.href === "/" && isHomeActive) ||
                 (link.href === "/services" && isServicesActive) ||
-                (link.href === "/about" && isAboutActive);
+                (link.href === "/about" && isAboutActive) ||
+                (link.href === "/contact" && isContactActive);
               return (
                 <Link
                   key={link.name}
@@ -158,14 +185,14 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#8FE63B] text-[#111111] text-sm font-bold"
             >
               <span>Book a free call</span>
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </div>
       )}

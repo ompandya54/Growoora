@@ -137,6 +137,9 @@ export default function Footer() {
             <Link href="/about" className="text-white/80 hover:text-[#8FE63B] transition-colors">
               About
             </Link>
+            <Link href="/contact" className="text-white/80 hover:text-[#8FE63B] transition-colors">
+              Contact
+            </Link>
           </div>
 
           {/* Col 3: Connect */}
@@ -190,15 +193,15 @@ export default function Footer() {
             >
               +91 7016653952
             </a>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="mt-1 group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs font-bold transition-all"
             >
               <span>Book a free call</span>
               <span className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 

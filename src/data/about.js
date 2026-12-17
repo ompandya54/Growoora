@@ -204,8 +204,8 @@ export const whatWeDo = {
         "Game UI/UX Design",
         "Interactive Game Solutions",
       ],
-      closing:
-        "Interactive game worlds designed for engaging mechanics, visual polish, and smooth cross-device performance.",
+      // The company brief has no closing line for Game Development.
+      closing: null,
     },
     {
       number: "08",

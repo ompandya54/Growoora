@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -58,14 +58,21 @@ const JOURNEY_NODES = [
 export default function HomeProcessJourneySection() {
   const sectionRef = useRef(null);
   const pathRef = useRef(null);
+  const mobileTrackRef = useRef(null);
+  const mobileLineRef = useRef(null);
+  const mobileOrbRef = useRef(null);
+  const [activeMobileStep, setActiveMobileStep] = useState(0);
 
   useEffect(() => {
-    if (!sectionRef.current || !pathRef.current) return;
+    if (!sectionRef.current) return;
 
-    const path = pathRef.current;
-    const length = path.getTotalLength();
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
+    mm.add("(min-width: 768px)", () => {
+      if (!pathRef.current) return;
+      const path = pathRef.current;
+      const length = path.getTotalLength();
+
       gsap.set(path, {
         strokeDasharray: length,
         strokeDashoffset: length,
@@ -81,9 +88,76 @@ export default function HomeProcessJourneySection() {
           scrub: 0.8,
         },
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    mm.add("(max-width: 767px)", () => {
+      if (!mobileTrackRef.current) return;
+
+      if (mobileLineRef.current) {
+        gsap.fromTo(
+          mobileLineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: mobileTrackRef.current,
+              start: "top 68%",
+              end: "bottom 62%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      if (mobileOrbRef.current) {
+        gsap.fromTo(
+          mobileOrbRef.current,
+          { top: "0%" },
+          {
+            top: "calc(100% - 14px)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: mobileTrackRef.current,
+              start: "top 68%",
+              end: "bottom 62%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      const stepEls = gsap.utils.toArray(".mobile-process-step", mobileTrackRef.current);
+      stepEls.forEach((stepEl, idx) => {
+        gsap.fromTo(
+          stepEl,
+          { opacity: 0.35, y: 26, x: 10, scale: 0.96 },
+          {
+            opacity: 1,
+            y: 0,
+            x: 0,
+            scale: 1,
+            duration: 0.65,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: stepEl,
+              start: "top 86%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        ScrollTrigger.create({
+          trigger: stepEl,
+          start: "top 60%",
+          end: "bottom 42%",
+          onEnter: () => setActiveMobileStep(idx),
+          onEnterBack: () => setActiveMobileStep(idx),
+        });
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -173,30 +247,120 @@ export default function HomeProcessJourneySection() {
           })}
         </div>
 
-        {/* Mobile Clean Vertical Journey List */}
-        <div className="md:hidden mt-10 space-y-4">
-          {JOURNEY_NODES.map((node) => {
-            const IconComp = node.icon;
-            return (
+        {/* Mobile Kinetic Scroll-Driven Timeline */}
+        <div className="md:hidden mt-8">
+          {/* Live Stage Progress Bar */}
+          <div className="flex items-center justify-between gap-3 mb-5 px-3.5 py-2.5 rounded-2xl bg-[#052B2C]/90 border border-white/10">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-white/70">
+              Stage{" "}
+              <span className="text-[#8FE63B]">
+                0{activeMobileStep + 1}
+              </span>{" "}
+              / 0{JOURNEY_NODES.length}
+            </span>
+            <div className="flex items-center gap-1.5 flex-1 max-w-[150px]">
+              {JOURNEY_NODES.map((node, idx) => (
+                <button
+                  key={node.id}
+                  type="button"
+                  aria-label={`Jump to step ${node.id}`}
+                  onClick={() => setActiveMobileStep(idx)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    idx === activeMobileStep
+                      ? "flex-1 bg-[#8FE63B] shadow-[0_0_10px_rgba(143,230,59,0.7)]"
+                      : idx < activeMobileStep
+                      ? "w-4 bg-[#8FE63B]/60"
+                      : "w-3 bg-white/15"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div ref={mobileTrackRef} className="relative pl-12 space-y-5">
+            {/* Continuous Background Track */}
+            <div className="pointer-events-none absolute left-[21px] top-6 bottom-6 w-[3px] rounded-full bg-white/12 overflow-hidden">
+              {/* Scrubbed Glowing Progress Beam */}
               <div
-                key={node.id}
-                className="flex items-start gap-4 p-4 rounded-2xl bg-[#052B2C] border border-white/15"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#8FE63B] text-[#111111] flex items-center justify-center shrink-0">
-                  <IconComp className="w-5 h-5" />
+                ref={mobileLineRef}
+                className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#8FE63B] via-[#8FE63B] to-[#20A85A] shadow-[0_0_14px_rgba(143,230,59,0.75)]"
+              />
+            </div>
+
+            {/* Traveling Glowing Orb */}
+            <div
+              ref={mobileOrbRef}
+              className="pointer-events-none absolute left-[15.5px] top-0 w-3.5 h-3.5 rounded-full bg-[#8FE63B] shadow-[0_0_18px_rgba(143,230,59,0.95)] ring-4 ring-[#8FE63B]/25 z-20"
+            />
+
+            {JOURNEY_NODES.map((node, idx) => {
+              const IconComp = node.icon;
+              const isActive = idx === activeMobileStep;
+              const isPassed = idx < activeMobileStep;
+
+              return (
+                <div
+                  key={node.id}
+                  onClick={() => setActiveMobileStep(idx)}
+                  className="mobile-process-step relative cursor-pointer"
+                >
+                  {/* Node Icon Anchored on the Rail */}
+                  <div
+                    className={`absolute -left-12 top-3.5 w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-500 z-10 ${
+                      isActive
+                        ? "bg-[#8FE63B] text-[#111111] scale-110 shadow-[0_0_24px_rgba(143,230,59,0.55)] ring-4 ring-[#8FE63B]/20"
+                        : isPassed
+                        ? "bg-[#8FE63B]/90 text-[#111111]"
+                        : "bg-[#052B2C] text-[#8FE63B] border border-white/20"
+                    }`}
+                  >
+                    <IconComp className="w-5 h-5" />
+                  </div>
+
+                  {/* Card Content */}
+                  <div
+                    className={`rounded-2xl p-4 border transition-all duration-500 ${
+                      isActive
+                        ? "bg-[#0A4A4B] border-[#8FE63B]/65 shadow-[0_14px_34px_rgba(143,230,59,0.16)] -translate-y-0.5"
+                        : "bg-[#052B2C]/90 border-white/12"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span
+                        className={`text-[10px] font-mono font-bold tracking-widest ${
+                          isActive ? "text-[#8FE63B]" : "text-[#8FE63B]/80"
+                        }`}
+                      >
+                        STEP {node.id}
+                      </span>
+                      <span
+                        className={`text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors ${
+                          isActive
+                            ? "bg-[#8FE63B] text-[#111111] border-[#8FE63B] font-bold"
+                            : isPassed
+                            ? "bg-[#8FE63B]/15 text-[#8FE63B] border-[#8FE63B]/30"
+                            : "bg-white/5 text-white/45 border-white/10"
+                        }`}
+                      >
+                        {isActive ? "In Focus" : isPassed ? "Done" : "Next"}
+                      </span>
+                    </div>
+
+                    <h3 className="text-base font-bold text-white leading-snug">
+                      {node.title}
+                    </h3>
+                    <p
+                      className={`text-xs mt-1.5 leading-relaxed transition-colors duration-300 ${
+                        isActive ? "text-white/90" : "text-white/65"
+                      }`}
+                    >
+                      {node.desc}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-[#8FE63B]">
-                    STEP {node.id}
-                  </span>
-                  <h3 className="text-base font-bold text-white">{node.title}</h3>
-                  <p className="text-xs text-white/75 mt-1 leading-relaxed">
-                    {node.desc}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

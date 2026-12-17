@@ -1,12 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import CanvasContainer from "../3d/CanvasContainer";
-import {
-  AboutHeroOrbScene,
-  AboutMissionGlobeScene,
-} from "../3d/About3DShowcase";
 import {
   aboutApproach,
   aboutCta,
@@ -20,6 +15,8 @@ import {
   whyChooseAbout,
 } from "@/data/about";
 import { growooraContact } from "@/data/services";
+import Reveal from "@/components/common/Reveal";
+import useMagnetic from "@/components/common/useMagnetic";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -27,7 +24,7 @@ import {
   Briefcase,
   Building2,
   Car,
-  CheckCircle2,
+  Check,
   Cloud,
   Code2,
   Compass,
@@ -39,10 +36,10 @@ import {
   GraduationCap,
   HeartPulse,
   Layers,
-  LayoutGrid,
   Mail,
   Phone,
   Plane,
+  Plus,
   ShieldCheck,
   ShoppingBag,
   Smartphone,
@@ -85,858 +82,795 @@ const INDUSTRY_ICONS = {
   "Media & Entertainment": Film,
 };
 
-function Tilt3DCard({ children, className = "" }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+/* ------------------------------------------------------------------ */
+/* Shared bits                                                         */
+/* ------------------------------------------------------------------ */
 
-  const handleMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
-    const y = -((e.clientY - rect.top) / rect.height - 0.5) * 10;
-    setTilt({ x, y });
-  };
-
-  const resetTilt = () => setTilt({ x: 0, y: 0 });
-
+function Eyebrow({ children, dark = false }) {
   return (
-    <div
-      onMouseMove={handleMove}
-      onMouseLeave={resetTilt}
-      style={{
-        transform: `perspective(950px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
-      }}
-      className={`transition-transform duration-200 ease-out will-change-transform ${className}`}
+    <span
+      className={`inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.18em] ${
+        dark ? "text-[#8FE63B]" : "text-[#111111]/55"
+      }`}
     >
+      <span className={`w-1.5 h-1.5 rounded-full ${dark ? "bg-[#8FE63B]" : "bg-[#20A85A]"}`} />
       {children}
+    </span>
+  );
+}
+
+function SectionHead({ eyebrow, title, intro, dark = false }) {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end">
+      <Reveal className="lg:col-span-7 space-y-4">
+        <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
+        <h2 className="text-[clamp(1.9rem,4.6vw,3.4rem)] font-extrabold tracking-[-0.035em] leading-[1.04]">
+          {title}
+        </h2>
+      </Reveal>
+      {intro && (
+        <Reveal
+          delay={120}
+          className={`lg:col-span-5 space-y-3 text-sm sm:text-[15px] leading-relaxed ${
+            dark ? "text-white/65" : "text-[#555754]"
+          }`}
+        >
+          {(Array.isArray(intro) ? intro : [intro]).map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </Reveal>
+      )}
     </div>
   );
 }
 
-export default function AboutPageClient() {
-  const [pointerPos, setPointerPos] = useState({ x: 0, y: 0 });
-  const [activePillarNo, setActivePillarNo] = useState("01");
-  const [showAllPillars, setShowAllPillars] = useState(false);
-  const [missionMode, setMissionMode] = useState("mission");
-  const [activeIndustry, setActiveIndustry] = useState(
-    industriesWeServe.industries[0].name
+function CtaPill({ href, children }) {
+  const btnRef = useRef(null);
+  const labelRef = useRef(null);
+  const magnetic = useMagnetic([
+    { ref: btnRef, x: 0.3, y: 0.4 },
+    { ref: labelRef, x: 0.1, y: 0.12 },
+  ]);
+  return (
+    <Link
+      ref={btnRef}
+      href={href}
+      {...magnetic}
+      className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-sm font-bold shadow-[0_10px_30px_rgba(143,230,59,0.35)] transition-[background-color,scale] active:scale-95"
+    >
+      <span ref={labelRef} className="inline-block">
+        {children}
+      </span>
+      <span className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+        <ArrowUpRight className="w-4 h-4" />
+      </span>
+    </Link>
   );
+}
 
-  const handleHeroPointer = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-    setPointerPos({ x, y });
-  };
+/* ------------------------------------------------------------------ */
+/* 1. Hero                                                             */
+/* ------------------------------------------------------------------ */
 
-  const activePillar =
-    whatWeDo.pillars.find((p) => p.number === activePillarNo) ||
-    whatWeDo.pillars[0];
+function JourneyCard() {
+  const stages = ourStory.stages;
+  // Points along the growth curve, in the SVG's 0-400 x 0-260 space.
+  const points = [
+    { x: 46, y: 214 },
+    { x: 190, y: 150 },
+    { x: 350, y: 46 },
+  ];
 
   return (
-    <div className="bg-[#F4F4F0] text-[#111111] min-h-screen overflow-hidden">
-      {/* ============================================================== */}
-      {/* 1. HERO SECTION WITH INTERACTIVE 3D WEBGL STAGE                */}
-      {/* ============================================================== */}
-      <section
-        onMouseMove={handleHeroPointer}
-        className="pt-24 sm:pt-36 pb-12 sm:pb-24 relative"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-[11px] font-mono font-bold uppercase tracking-widest shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#20A85A] animate-pulse" />
-                <span>{aboutHero.eyebrow}</span>
-              </div>
+    <div className="relative rounded-[28px] bg-[#121313] text-white border border-white/10 shadow-2xl overflow-hidden p-5 sm:p-7">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(143,230,59,0.18),transparent_55%)] pointer-events-none" />
 
-              <h1 className="text-[clamp(2.05rem,5.2vw,4.35rem)] font-bold tracking-[-0.035em] leading-[1.02] text-[#111111]">
-                <span className="block">{aboutHero.titleLine1}</span>
-                <span className="block">{aboutHero.titleLine2}</span>
-                <span className="inline-block mt-1.5 px-3 sm:px-4 py-0.5 rounded-xl bg-[#8FE63B] text-[#111111]">
-                  {aboutHero.titleHighlight}
-                </span>
-              </h1>
+      <div className="relative flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-[0.18em]">
+        <span className="text-[#8FE63B]">The Growoora journey</span>
+        <span className="text-white/40">Idea → Growth</span>
+      </div>
 
-              <div className="space-y-3 text-sm sm:text-base text-[#555754] leading-relaxed">
-                {aboutHero.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
+      <svg viewBox="0 0 400 260" className="relative w-full h-auto mt-4" aria-hidden="true">
+        {[65, 130, 195].map((y) => (
+          <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 6" />
+        ))}
+        <path
+          d="M10 236 C 90 226, 130 176, 190 150 S 300 96, 390 20 L 390 260 L 10 260 Z"
+          fill="url(#journeyFill)"
+          className="contact-pop"
+          style={{ animationDelay: "1.1s", animationDuration: "0.8s" }}
+        />
+        <path
+          d="M10 236 C 90 226, 130 176, 190 150 S 300 96, 390 20"
+          fill="none"
+          stroke="#8FE63B"
+          strokeWidth="3"
+          strokeLinecap="round"
+          pathLength="1"
+          strokeDasharray="1"
+          strokeDashoffset="1"
+          className="contact-draw"
+          style={{ animationDelay: "0.4s", animationDuration: "1.4s" }}
+        />
+        <defs>
+          <linearGradient id="journeyFill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#8FE63B" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#8FE63B" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {points.map((p, i) => (
+          <g key={i} className="contact-pop" style={{ animationDelay: `${0.7 + i * 0.35}s` }}>
+            <circle cx={p.x} cy={p.y} r="13" fill="#8FE63B" opacity="0.18" />
+            <circle cx={p.x} cy={p.y} r="6" fill="#8FE63B" stroke="#121313" strokeWidth="3" />
+          </g>
+        ))}
+      </svg>
 
-              <p className="text-sm sm:text-base font-bold text-[#111111] pt-1">
-                {aboutHero.closingLine}
-              </p>
+      <ol className="relative mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+        {stages.map((s, i) => (
+          <li
+            key={s.number}
+            className="contact-rise rounded-2xl bg-white/[0.05] border border-white/10 p-3 sm:p-3.5"
+            style={{ animationDelay: `${0.8 + i * 0.15}s` }}
+          >
+            <span className="block text-[10px] font-mono font-bold text-[#8FE63B]">{s.number}</span>
+            <span className="block text-sm sm:text-base font-extrabold tracking-tight mt-0.5">{s.name}</span>
+            <span className="hidden sm:block text-[11px] text-white/50 leading-snug mt-1">{s.subtitle}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href="#contact"
-                  className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
-                >
-                  <span>Get in Touch</span>
-                  <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:rotate-45 transition-transform">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </a>
+function Hero() {
+  const words1 = aboutHero.titleLine1.split(" ");
+  const words2 = aboutHero.titleLine2.split(" ");
 
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-black/5 text-[#111111] border border-black/10 text-xs sm:text-sm font-semibold shadow-2xs transition-all"
-                >
-                  <span>Explore Our Services</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
+  return (
+    <section className="relative pt-28 sm:pt-36 lg:pt-36 pb-16 sm:pb-24">
+      <div className="pointer-events-none absolute -top-32 -right-40 w-[560px] h-[560px] rounded-full bg-[#8FE63B]/20 blur-[120px]" />
 
-            {/* Right Interactive 3D WebGL Stage */}
-            <div className="lg:col-span-5">
-              <div className="relative h-[310px] sm:h-[470px] rounded-[26px] sm:rounded-[30px] bg-[#121313] border border-white/10 shadow-2xl overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(143,230,59,0.14),transparent_65%)] pointer-events-none" />
-
-                {/* Top HUD */}
-                <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#8FE63B]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#8FE63B] animate-pulse" />
-                    <span>3D STUDIO CORE</span>
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[10px] font-mono text-white/70">
-                    START • DEVELOP • EVOLVE
-                  </span>
-                </div>
-
-                {/* Live R3F 3D Canvas */}
-                <div className="w-full h-full">
-                  <CanvasContainer camera={{ position: [0, 0, 5.4], fov: 44 }}>
-                    <AboutHeroOrbScene pointerPos={pointerPos} />
-                  </CanvasContainer>
-                </div>
-
-                {/* Bottom Stage Legend */}
-                <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-full bg-[#8FE63B] text-[#111111] text-[10px] font-mono font-bold">
-                    01. START
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-[#8FE63B] text-[#111111] text-[10px] font-mono font-bold">
-                    02. DEVELOP
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-white/15 text-white border border-white/15 text-[10px] font-mono font-bold">
-                    03. EVOLVE
-                  </span>
-                </div>
-              </div>
-            </div>
+      {/* One unit: copy on the left, journey card centred beside it. */}
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="lg:col-span-7">
+          <div
+            className="contact-rise inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.18em]"
+            style={{ animationDelay: "0.05s" }}
+          >
+            <span className="w-2 h-2 rounded-full bg-[#20A85A] animate-pulse" />
+            {aboutHero.eyebrow}
           </div>
-        </div>
-      </section>
 
-      {/* ============================================================== */}
-      {/* 2. WHO WE ARE (OBSIDIAN ARCHITECTURAL SHOWCASE CARD)           */}
-      {/* ============================================================== */}
-      <section className="py-8 sm:py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="rounded-[30px] sm:rounded-[38px] bg-[#121313] text-white p-7 sm:p-12 lg:p-14 shadow-2xl border border-white/10">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/10">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#8FE63B] mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8FE63B]" />
-                  <span>{whoWeAre.eyebrow}</span>
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
-                  {whoWeAre.headline}
-                </h2>
-              </div>
-              <span className="text-xs font-mono text-white/55 uppercase tracking-widest">
-                TECHNOLOGY • STRATEGY • GROWTH
+          <h1 className="mt-6 text-[clamp(2rem,3.7vw,3.4rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#111111]">
+            <span className="block overflow-hidden pb-1 lg:whitespace-nowrap">
+              {words1.map((w, i) => (
+                <React.Fragment key={w}>
+                  <span className="contact-word" style={{ animationDelay: `${0.1 + i * 0.07}s` }}>
+                    {w}
+                  </span>{" "}
+                </React.Fragment>
+              ))}
+            </span>
+            <span className="block overflow-hidden pb-1 lg:whitespace-nowrap">
+              {words2.map((w, i) => (
+                <React.Fragment key={w}>
+                  <span className="contact-word" style={{ animationDelay: `${0.3 + i * 0.07}s` }}>
+                    {w}
+                  </span>{" "}
+                </React.Fragment>
+              ))}
+            </span>
+            <span className="relative inline-block mt-1.5 ml-2 sm:ml-2.5">
+              <span
+                aria-hidden="true"
+                className="about-highlight absolute -inset-x-2 sm:-inset-x-2.5 inset-y-0.5 rounded-xl bg-[#8FE63B]"
+              />
+              <span className="relative contact-rise inline-block" style={{ animationDelay: "0.55s" }}>
+                {aboutHero.titleHighlight}
               </span>
-            </div>
+            </span>
+          </h1>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-8 text-sm sm:text-base text-white/80 leading-relaxed">
-              {whoWeAre.paragraphs.map((p, idx) => (
-                <p key={idx} className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.07]">
-                  {p}
-                </p>
-              ))}
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="font-serif italic text-lg sm:text-2xl text-[#8FE63B]">
-                &ldquo;{whoWeAre.closingLine}&rdquo;
+          <div className="mt-7 space-y-4 max-w-xl text-[15px] sm:text-base text-[#555754] leading-relaxed">
+            {aboutHero.paragraphs.slice(0, 2).map((p, i) => (
+              <p key={i} className="contact-rise" style={{ animationDelay: `${0.7 + i * 0.1}s` }}>
+                {p}
               </p>
-              <a
-                href="#our-story"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#111111] text-xs font-bold hover:bg-[#8FE63B] transition-colors shrink-0"
-              >
-                <span>Read Our Story</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* 3. OUR STORY — 3D TILT CARDS (01. START, 02. DEVELOP, 03. EVOLVE) */}
-      {/* ============================================================== */}
-      <section id="our-story" className="py-16 sm:py-24 scroll-mt-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#555754] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
-                <span>{ourStory.eyebrow}</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04]">
-                {ourStory.headline}
-              </h2>
-            </div>
-
-            <div className="lg:col-span-6 space-y-2.5 text-sm sm:text-base text-[#555754] leading-relaxed">
-              {ourStory.introParagraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
+            ))}
           </div>
 
-          {/* 3 Interactive 3D Perspective Stage Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {ourStory.stages.map((stage, idx) => {
-              const isMiddle = idx === 1;
-              return (
-                <Tilt3DCard
-                  key={stage.number}
-                  className={`rounded-[28px] p-7 sm:p-8 border shadow-lg flex flex-col justify-between gap-6 ${
-                    isMiddle
-                      ? "bg-[#121313] text-white border-white/10 shadow-2xl"
-                      : "bg-white text-[#111111] border-black/8"
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${
-                          isMiddle
-                            ? "bg-[#8FE63B] text-[#111111]"
-                            : "bg-[#F4F4F0] text-[#111111]"
-                        }`}
-                      >
-                        {stage.number}. {stage.name.toUpperCase()}
-                      </span>
-                      <span
-                        className={`w-2.5 h-2.5 rounded-full ${
-                          idx === 0
-                            ? "bg-[#8FE63B]"
-                            : idx === 1
-                            ? "bg-[#8FE63B]"
-                            : "bg-[#20A85A]"
-                        }`}
-                      />
-                    </div>
-
-                    <div>
-                      <h3 className="text-2xl font-bold tracking-tight">
-                        {stage.number}. {stage.name}
-                      </h3>
-                      <p
-                        className={`text-xs font-mono font-bold uppercase tracking-wider mt-1 ${
-                          isMiddle ? "text-[#8FE63B]" : "text-[#20A85A]"
-                        }`}
-                      >
-                        {stage.subtitle}
-                      </p>
-                    </div>
-
-                    <div
-                      className={`space-y-2.5 text-xs sm:text-sm leading-relaxed ${
-                        isMiddle ? "text-white/75" : "text-[#555754]"
-                      }`}
-                    >
-                      {stage.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div
-                    className={`pt-4 border-t text-[10px] font-mono uppercase tracking-widest ${
-                      isMiddle
-                        ? "border-white/10 text-white/50"
-                        : "border-black/8 text-[#666666]"
-                    }`}
-                  >
-                    STAGE {stage.number} OF 03
-                  </div>
-                </Tilt3DCard>
-              );
-            })}
-          </div>
-
-          {/* Philosophy Banner */}
-          <div className="rounded-[24px] bg-[#8FE63B] text-[#111111] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
-            <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                {ourStory.tagline}
-              </h3>
-              <p className="text-xs sm:text-sm font-medium text-[#111111]/80 mt-1">
-                {ourStory.taglineSubtext}
-              </p>
-            </div>
+          <div
+            className="contact-rise mt-8 flex flex-col sm:flex-row sm:items-center gap-3"
+            style={{ animationDelay: "0.95s" }}
+          >
+            <CtaPill href="/contact">Get in Touch</CtaPill>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs font-bold hover:bg-black/85 transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-black/5 border border-black/10 text-sm font-semibold transition-colors"
             >
-              <span>See All Services</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Explore Our Services <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
-      </section>
 
-      {/* ============================================================== */}
-      {/* 4. WHAT WE DO — ALL 8 DISCIPLINES (INCL. 07. GAME DEVELOPMENT) */}
-      {/* ============================================================== */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#555754] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
-                <span>{whatWeDo.eyebrow}</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04]">
-                {whatWeDo.headline}
-              </h2>
-            </div>
-
-            <div className="max-w-md space-y-2 text-xs sm:text-sm text-[#555754] leading-relaxed">
-              {whatWeDo.introParagraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
-              {whatWeDo.pillars.map((pillar) => {
-                const isSelected = activePillarNo === pillar.number;
-                return (
-                  <button
-                    key={pillar.number}
-                    type="button"
-                    onClick={() => {
-                      setActivePillarNo(pillar.number);
-                      setShowAllPillars(false);
-                    }}
-                    className={`px-3.5 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                      !showAllPillars && isSelected
-                        ? "bg-[#111111] text-white shadow-sm"
-                        : "bg-white hover:bg-[#8FE63B] text-[#111111] border border-black/10"
-                    }`}
-                  >
-                    {pillar.number}. {pillar.title}
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowAllPillars((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#111111] text-[#111111] hover:text-white border border-black/15 text-xs font-mono font-bold transition-colors cursor-pointer"
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>{showAllPillars ? "Interactive Tab View" : "View All 08 Cards"}</span>
-            </button>
-          </div>
-
-          {!showAllPillars ? (
-            <div className="rounded-[30px] bg-white border border-black/10 p-7 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-6 space-y-4">
-                <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
-                    {React.createElement(PILLAR_ICONS[activePillar.number] || Code2, {
-                      className: "w-5 h-5",
-                    })}
-                  </span>
-                  <span className="text-xs font-mono font-bold text-[#666666] uppercase tracking-widest">
-                    CAPABILITY // {activePillar.number}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl sm:text-4xl font-bold tracking-tight">
-                  {activePillar.number}. {activePillar.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-[#555754] leading-relaxed">
-                  {activePillar.description}
-                </p>
-
-                <p className="text-xs sm:text-sm font-semibold text-[#111111] pt-2">
-                  {activePillar.closing}
-                </p>
-
-                <div className="pt-2">
-                  {activePillar.slug ? (
-                    <Link
-                      href={`/services/${activePillar.slug}`}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#8FE63B] text-white hover:text-[#111111] text-xs font-bold transition-colors"
-                    >
-                      <span>Explore {activePillar.title}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                  ) : (
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#8FE63B] text-white hover:text-[#111111] text-xs font-bold transition-colors"
-                    >
-                      <span>Discuss Game Development</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 rounded-2xl bg-[#F4F4F0] border border-black/8 p-6">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#073B3C] block mb-4">
-                  {activePillar.listTitle}
-                </span>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {activePillar.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-xs sm:text-sm font-medium text-[#111111] bg-white px-3.5 py-2.5 rounded-xl border border-black/6"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#20A85A] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {whatWeDo.pillars.map((pillar) => {
-                const IconComp = PILLAR_ICONS[pillar.number] || Code2;
-                return (
-                  <div
-                    key={pillar.number}
-                    className="rounded-[28px] bg-white border border-black/10 p-6 sm:p-8 shadow-xs flex flex-col justify-between gap-5"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-[#073B3C]">
-                          {pillar.number}
-                        </span>
-                        <span className="w-9 h-9 rounded-xl bg-[#F4F4F0] flex items-center justify-center text-[#111111]">
-                          <IconComp className="w-4 h-4" />
-                        </span>
-                      </div>
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
-                        {pillar.number}. {pillar.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#555754] leading-relaxed">
-                        {pillar.description}
-                      </p>
-                      <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#111111] pt-1">
-                        {pillar.listTitle}
-                      </p>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                        {pillar.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-1.5 text-xs text-[#111111]"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#20A85A] shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <p className="text-xs text-[#555754] pt-3 border-t border-black/8">
-                      {pillar.closing}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+        <div className="lg:col-span-5 contact-rise" style={{ animationDelay: "0.6s" }}>
+          <JourneyCard />
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* ============================================================== */}
-      {/* 5. OUR MISSION & VISION WITH LIVE 3D CONNECTED GLOBE           */}
-      {/* ============================================================== */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="rounded-[32px] sm:rounded-[40px] bg-[#073B3C] text-white p-7 sm:p-12 lg:p-14 shadow-2xl overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Mission & Vision Interactive Content */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex p-1 rounded-full bg-[#052B2C] border border-white/15">
-                  <button
-                    type="button"
-                    onClick={() => setMissionMode("mission")}
-                    className={`px-5 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                      missionMode === "mission"
-                        ? "bg-[#8FE63B] text-[#111111]"
-                        : "text-white/75 hover:text-white"
-                    }`}
-                  >
-                    Our Mission
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMissionMode("vision")}
-                    className={`px-5 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                      missionMode === "vision"
-                        ? "bg-[#8FE63B] text-[#111111]"
-                        : "text-white/75 hover:text-white"
-                    }`}
-                  >
-                    Our Vision
-                  </button>
-                </div>
+/* Remaining hero paragraphs + closing line, as a calm editorial band. */
+function IntroBand() {
+  return (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="border-t border-black/10 pt-14 sm:pt-20 pb-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+        <Reveal className="lg:col-span-7">
+          <p className="text-[clamp(1.5rem,3.2vw,2.4rem)] font-bold tracking-[-0.03em] leading-[1.18] text-[#111111]">
+            {aboutHero.closingLine.split(";")[0]};
+            <span className="text-[#20A85A]">{aboutHero.closingLine.split(";")[1]}</span>
+          </p>
+        </Reveal>
+        <Reveal delay={120} className="lg:col-span-5 space-y-4 text-[15px] text-[#555754] leading-relaxed">
+          {aboutHero.paragraphs.slice(2).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
-                {/* Active Panel */}
-                {missionMode === "mission" ? (
-                  <div className="space-y-4">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#8FE63B] block">
-                      {missionAndVision.mission.eyebrow}
-                    </span>
-                    <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
-                      {missionAndVision.mission.headline}
-                    </h2>
-                    <div className="space-y-3 text-sm sm:text-base text-white/80 leading-relaxed">
-                      {missionAndVision.mission.paragraphs.map((p, idx) => (
-                        <p key={idx}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#8FE63B] block">
-                      {missionAndVision.vision.eyebrow}
-                    </span>
-                    <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
-                      {missionAndVision.vision.headline}
-                    </h2>
-                    <div className="space-y-3 text-sm sm:text-base text-white/80 leading-relaxed">
-                      {missionAndVision.vision.paragraphs.map((p, idx) => (
-                        <p key={idx}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+/* ------------------------------------------------------------------ */
+/* 2. Who we are                                                       */
+/* ------------------------------------------------------------------ */
 
-              {/* Right Live 3D Globe Stage */}
-              <div className="lg:col-span-5">
-                <div className="relative h-[270px] sm:h-[400px] rounded-[24px] sm:rounded-[28px] bg-[#052B2C] border border-white/15 overflow-hidden shadow-inner">
-                  <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-white/70">
-                      GLOBAL DIGITAL NETWORK
-                    </span>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                        missionMode === "mission"
-                          ? "bg-[#8FE63B] text-[#111111]"
-                          : "bg-[#8FE63B] text-[#111111]"
-                      }`}
-                    >
-                      {missionMode === "mission" ? "MISSION MODE" : "VISION MODE"}
-                    </span>
-                  </div>
+function WhoWeAre() {
+  const [lead, ...rest] = whoWeAre.paragraphs;
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="rounded-[28px] sm:rounded-[40px] bg-[#121313] text-white p-6 sm:p-12 lg:p-16 border border-white/10 shadow-2xl overflow-hidden relative">
+          <div className="pointer-events-none absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#8FE63B]/10 blur-[100px]" />
 
-                  <CanvasContainer camera={{ position: [0, 0, 4.6], fov: 42 }}>
-                    <AboutMissionGlobeScene mode={missionMode} />
-                  </CanvasContainer>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* 6. OUR CORE VALUES (6 3D TILT PRINCIPLE CARDS)                 */}
-      {/* ============================================================== */}
-      <section className="py-16 sm:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#555754] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
-                <span>{coreValues.eyebrow}</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04]">
-                {coreValues.headline}
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            <Reveal className="lg:col-span-5 space-y-5">
+              <Eyebrow dark>{whoWeAre.eyebrow}</Eyebrow>
+              <h2 className="text-[clamp(1.9rem,4.4vw,3.25rem)] font-extrabold tracking-[-0.035em] leading-[1.05]">
+                {whoWeAre.headline}
               </h2>
-            </div>
-            <p className="lg:col-span-6 text-sm sm:text-base text-[#555754] leading-relaxed">
-              {coreValues.intro}
-            </p>
-          </div>
+              <p className="text-base sm:text-lg text-white/85 leading-relaxed">{lead}</p>
+            </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {coreValues.values.map((val) => {
-              const IconComp = VALUE_ICONS[val.number] || Sparkles;
-              return (
-                <Tilt3DCard
-                  key={val.number}
-                  className="rounded-[24px] bg-white border border-black/8 p-6 sm:p-7 shadow-xs hover:shadow-xl transition-shadow flex flex-col justify-between gap-5"
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              {rest.map((p, i) => (
+                <Reveal
+                  key={i}
+                  delay={i * 80}
+                  className={`rounded-2xl bg-white/[0.04] border border-white/[0.08] p-5 text-sm text-white/70 leading-relaxed ${
+                    i === rest.length - 1 && rest.length % 2 === 1 ? "sm:col-span-2" : ""
+                  }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="w-10 h-10 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
-                      <IconComp className="w-5 h-5" />
-                    </span>
-                    <span className="text-xs font-mono font-bold text-[#999994]">
-                      {val.number}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold tracking-tight mb-2">
-                      {val.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#555754] leading-relaxed">
-                      {val.description}
-                    </p>
-                  </div>
-                </Tilt3DCard>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* 7. OUR APPROACH (6 PHASES FROM CONCEPT TO COMPLETION)          */}
-      {/* ============================================================== */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#555754] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
-                <span>{aboutApproach.eyebrow}</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04]">
-                {aboutApproach.headline}
-              </h2>
-            </div>
-            <div className="lg:col-span-6 space-y-2 text-sm sm:text-base text-[#555754] leading-relaxed">
-              {aboutApproach.intro.map((p, idx) => (
-                <p key={idx}>{p}</p>
+                  <span className="block text-[10px] font-mono font-bold text-[#8FE63B] mb-2">0{i + 1}</span>
+                  {p}
+                </Reveal>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {aboutApproach.steps.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-[24px] bg-[#121313] text-white border border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-lg"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[#8FE63B] text-[#111111] text-xs font-mono font-bold">
-                    PHASE {step.number}
+          <Reveal className="relative mt-10 sm:mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <p className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-snug max-w-3xl">
+              <span className="text-[#8FE63B]">&ldquo;</span>
+              {whoWeAre.closingLine}
+              <span className="text-[#8FE63B]">&rdquo;</span>
+            </p>
+            <a
+              href="#our-story"
+              className="inline-flex items-center gap-2 self-start md:self-auto px-5 py-3 rounded-full bg-white text-[#111111] text-sm font-bold hover:bg-[#8FE63B] transition-colors shrink-0"
+            >
+              Read Our Story <ArrowRight className="w-4 h-4" />
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Our story                                                        */
+/* ------------------------------------------------------------------ */
+
+// Green fills the story panel from the bottom up as it scrolls through the screen:
+// empty when the panel's top enters at the bottom of the screen, full just before
+// the panel's bottom gets there.
+function useScrollFill(panelRef, fillRef) {
+  useEffect(() => {
+    const panel = panelRef.current;
+    const fill = fillRef.current;
+    if (!panel || !fill) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      fill.style.transform = "scaleY(1)";
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = panel.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Full green once the panel's bottom is 20% of the screen above the bottom edge.
+      const progress = (vh - rect.top) / Math.max(rect.height - vh * 0.2, 1);
+      fill.style.transform = `scaleY(${Math.min(Math.max(progress, 0), 1)})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [panelRef, fillRef]);
+}
+
+function OurStory() {
+  const panelRef = useRef(null);
+  const fillRef = useRef(null);
+  useScrollFill(panelRef, fillRef);
+
+  return (
+    <section id="our-story" className="py-16 sm:py-24 scroll-mt-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
+        <SectionHead eyebrow={ourStory.eyebrow} title={ourStory.headline} intro={ourStory.introParagraphs} />
+
+        {/* One panel: three stages on top, tagline at the bottom, green rising behind them. */}
+        <div
+          ref={panelRef}
+          className="relative isolate overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#E9E9E2] border border-black/8 p-3 sm:p-6 lg:p-8"
+        >
+          <div
+            ref={fillRef}
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 origin-bottom bg-[#8FE63B] will-change-transform"
+            style={{ transform: "scaleY(0)" }}
+          />
+
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
+            {/* Line joining the stage badges (tablet and up) */}
+            <div className="hidden md:block absolute top-[34px] left-[16%] right-[16%] border-t-2 border-dashed border-[#111111]/20" />
+
+            {ourStory.stages.map((stage, i) => (
+              <Reveal key={stage.number} delay={i * 140} className="relative flex flex-col">
+                <div className="flex md:justify-center mb-4 sm:mb-5 pl-3 md:pl-0 pt-3 md:pt-0">
+                  <span className="relative z-10 w-[68px] h-[68px] rounded-full bg-[#111111] text-[#8FE63B] flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
+                    <span className="text-[10px] font-mono font-bold leading-none">{stage.number}</span>
+                    <span className="text-[13px] font-extrabold text-white leading-tight mt-0.5">{stage.name}</span>
                   </span>
-                  <span className="w-2 h-2 rounded-full bg-[#8FE63B]" />
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold tracking-tight mb-2.5">
-                    {step.number}. {step.title}
+                <div className="flex-1 rounded-[20px] sm:rounded-[24px] bg-white p-6 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(0,0,0,0.12)]">
+                  <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                    {stage.name}
+                    <span className="text-[#111111]/35"> — {stage.subtitle}</span>
                   </h3>
-                  <div className="space-y-2 text-xs sm:text-sm text-white/75 leading-relaxed">
-                    {step.paragraphs.map((p, pIdx) => (
-                      <p key={pIdx}>{p}</p>
+                  <div className="mt-4 space-y-3 text-sm text-[#555754] leading-relaxed">
+                    <p className="font-semibold text-[#111111]">{stage.paragraphs[0]}</p>
+                    {stage.paragraphs.slice(1).map((p) => (
+                      <p key={p}>{p}</p>
                     ))}
                   </div>
                 </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="relative px-3 sm:px-4 pt-8 sm:pt-12 pb-3 sm:pb-2 flex flex-col md:flex-row md:items-end justify-between gap-6 text-[#111111]">
+            <div>
+              <p className="text-2xl sm:text-3xl lg:text-[2.6rem] font-extrabold tracking-[-0.035em] leading-[1.08] max-w-3xl">
+                {ourStory.tagline}
+              </p>
+              <p className="text-sm font-medium text-[#111111]/70 mt-3">{ourStory.taglineSubtext}</p>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 self-start md:self-auto px-5 py-3 rounded-full bg-[#111111] text-white text-sm font-bold hover:bg-black/80 transition-colors shrink-0"
+            >
+              See All Services <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. What we do                                                       */
+/* ------------------------------------------------------------------ */
+
+// `compact` drops the icon + title header: in the mobile accordion the row above already shows them.
+function PillarDetail({ pillar, compact = false }) {
+  const Icon = PILLAR_ICONS[pillar.number] || Code2;
+  return (
+    <div key={pillar.number} className="contact-pop space-y-5">
+      <div className={compact ? "hidden" : "flex items-center gap-3"}>
+        <span className="w-12 h-12 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
+          <Icon className="w-5 h-5" />
+        </span>
+        <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#111111]/45">
+          Capability {pillar.number} / 08
+        </span>
+      </div>
+      {!compact && <h3 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">{pillar.title}</h3>}
+      <p className="text-sm sm:text-[15px] text-[#555754] leading-relaxed">{pillar.description}</p>
+
+      <div>
+        <p className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#111111]/45 mb-3">
+          {pillar.listTitle}
+        </p>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {pillar.items.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2.5 rounded-xl bg-[#F4F4F0] px-3.5 py-2.5 text-[13px] font-semibold text-[#111111]"
+            >
+              <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#20A85A]" strokeWidth={3} />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {pillar.closing && (
+        <p className="text-sm font-semibold text-[#111111] border-l-2 border-[#8FE63B] pl-4">{pillar.closing}</p>
+      )}
+
+      <Link
+        href={pillar.slug ? `/services/${pillar.slug}` : "/contact"}
+        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#111111] hover:bg-[#8FE63B] text-white hover:text-[#111111] text-sm font-bold transition-colors"
+      >
+        {pillar.slug ? `Explore ${pillar.title}` : `Discuss ${pillar.title}`}
+        <ArrowUpRight className="w-4 h-4" />
+      </Link>
+    </div>
+  );
+}
+
+function WhatWeDo() {
+  // null = all collapsed on mobile; the desktop panel then shows the first one.
+  const [activeNo, setActiveNo] = useState("01");
+  const active = whatWeDo.pillars.find((p) => p.number === activeNo) || whatWeDo.pillars[0];
+
+  return (
+    <section className="py-16 sm:py-24 bg-white border-y border-black/10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+        <SectionHead eyebrow={whatWeDo.eyebrow} title={whatWeDo.headline} intro={whatWeDo.introParagraphs} />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Index list (accordion on mobile) */}
+          <Reveal className="lg:col-span-5 rounded-[24px] border border-black/10 overflow-hidden divide-y divide-black/10">
+            {whatWeDo.pillars.map((pillar) => {
+              const Icon = PILLAR_ICONS[pillar.number] || Code2;
+              const isActive = activeNo === pillar.number;
+              return (
+                <div key={pillar.number}>
+                  <button
+                    type="button"
+                    aria-expanded={isActive}
+                    onClick={() => setActiveNo((cur) => (cur === pillar.number ? null : pillar.number))}
+                    className={`group w-full flex items-center gap-4 px-4 sm:px-5 py-4 text-left transition-colors duration-300 cursor-pointer ${
+                      isActive ? "bg-[#111111] text-white" : "bg-white hover:bg-[#F4F4F0]"
+                    }`}
+                  >
+                    <span
+                      className={`text-[11px] font-mono font-bold w-6 ${isActive ? "text-[#8FE63B]" : "text-[#111111]/40"}`}
+                    >
+                      {pillar.number}
+                    </span>
+                    <span
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                        isActive ? "bg-[#8FE63B] text-[#111111]" : "bg-[#F4F4F0] text-[#111111] group-hover:bg-white"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span className="flex-1 text-[15px] font-bold tracking-tight">{pillar.title}</span>
+                    <Plus
+                      className={`w-4 h-4 shrink-0 transition-transform duration-300 lg:hidden ${isActive ? "rotate-45" : ""}`}
+                    />
+                    <ArrowRight
+                      className={`hidden lg:block w-4 h-4 shrink-0 transition-all duration-300 ${
+                        isActive ? "opacity-100 translate-x-0 text-[#8FE63B]" : "opacity-0 -translate-x-2"
+                      }`}
+                    />
+                  </button>
+                  {/* Mobile / tablet: details open right under the row */}
+                  {isActive && (
+                    <div className="lg:hidden px-4 sm:px-6 py-6 bg-white">
+                      <PillarDetail pillar={pillar} compact />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </Reveal>
+
+          {/* Desktop: details panel stays in view while browsing the list */}
+          <div className="hidden lg:block lg:col-span-7 lg:sticky lg:top-28">
+            <div className="rounded-[28px] bg-white border border-black/10 p-8 xl:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.06)]">
+              <PillarDetail key={active.number} pillar={active} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Mission & vision                                                 */
+/* ------------------------------------------------------------------ */
+
+function MissionVision() {
+  const blocks = [missionAndVision.mission, missionAndVision.vision];
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="rounded-[28px] sm:rounded-[40px] bg-[#073B3C] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+          {blocks.map((b, i) => (
+            <Reveal
+              key={b.eyebrow}
+              delay={i * 140}
+              className={`relative p-6 sm:p-12 lg:p-14 space-y-5 ${
+                i === 1 ? "bg-[#052B2C] border-t lg:border-t-0 lg:border-l border-white/10" : ""
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <Eyebrow dark>{b.eyebrow}</Eyebrow>
+                <span className="text-5xl sm:text-6xl font-extrabold text-white/[0.06] leading-none select-none">
+                  0{i + 1}
+                </span>
               </div>
+              <h2 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-extrabold tracking-[-0.035em] leading-[1.06]">
+                {b.headline}
+              </h2>
+              <div className="space-y-3 text-sm sm:text-[15px] text-white/75 leading-relaxed">
+                <p className="text-white/95 font-medium">{b.paragraphs[0]}</p>
+                {b.paragraphs.slice(1).map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Core values                                                      */
+/* ------------------------------------------------------------------ */
+
+function CoreValues() {
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+        <SectionHead eyebrow={coreValues.eyebrow} title={coreValues.headline} intro={coreValues.intro} />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {coreValues.values.map((v, i) => {
+            const Icon = VALUE_ICONS[v.number] || Sparkles;
+            return (
+              <Reveal key={v.number} delay={(i % 3) * 100}>
+                <div className="group h-full rounded-[24px] bg-white border border-black/8 p-6 sm:p-7 transition-all duration-500 hover:bg-[#111111] hover:text-white hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(0,0,0,0.15)]">
+                  <div className="flex items-center justify-between">
+                    <span className="w-11 h-11 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-[#111111]/35 group-hover:text-[#8FE63B] transition-colors">
+                      {v.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-8 text-xl sm:text-2xl font-extrabold tracking-tight">{v.title}</h3>
+                  <p className="mt-2 text-sm text-[#555754] group-hover:text-white/70 leading-relaxed transition-colors">
+                    {v.description}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Approach                                                         */
+/* ------------------------------------------------------------------ */
+
+function Approach() {
+  return (
+    <section className="py-16 sm:py-24 bg-[#121313] text-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+        <SectionHead dark eyebrow={aboutApproach.eyebrow} title={aboutApproach.headline} intro={aboutApproach.intro} />
+
+        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px rounded-[24px] overflow-hidden bg-white/10 border border-white/10">
+          {aboutApproach.steps.map((step, i) => (
+            <Reveal as="li" key={step.number} delay={(i % 3) * 100} className="group bg-[#121313] p-6 sm:p-8 transition-colors duration-500 hover:bg-[#181a1a]">
+              <div className="flex items-baseline justify-between">
+                <span className="text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(143,230,59,0.6)] group-hover:text-[#8FE63B] transition-colors duration-500">
+                  {step.number}
+                </span>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-white/35">
+                  Phase {i + 1} / 6
+                </span>
+              </div>
+              <h3 className="mt-6 text-lg sm:text-xl font-extrabold tracking-tight">{step.title}</h3>
+              <div className="mt-3 space-y-2 text-sm text-white/60 leading-relaxed">
+                <p className="text-white/90 font-medium">{step.paragraphs[0]}</p>
+                {step.paragraphs.slice(1).map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Industries                                                       */
+/* ------------------------------------------------------------------ */
+
+function Industries() {
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+        <SectionHead
+          eyebrow={industriesWeServe.eyebrow}
+          title={industriesWeServe.headline}
+          intro={industriesWeServe.introParagraphs}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
+          {industriesWeServe.industries.map((ind, i) => {
+            const Icon = INDUSTRY_ICONS[ind.name] || Globe;
+            return (
+              <Reveal key={ind.name} delay={(i % 5) * 70}>
+                <div className="group h-full rounded-2xl bg-white border border-black/8 p-5 transition-all duration-500 hover:bg-[#111111] hover:text-white hover:-translate-y-1">
+                  <span className="w-10 h-10 rounded-xl bg-[#F4F4F0] text-[#111111] flex items-center justify-center transition-colors duration-500 group-hover:bg-[#8FE63B]">
+                    <Icon className="w-[18px] h-[18px]" />
+                  </span>
+                  <h3 className="mt-5 text-[15px] font-extrabold tracking-tight">{ind.name}</h3>
+                  <p className="mt-1.5 text-[13px] text-[#555754] group-hover:text-white/65 leading-relaxed transition-colors">
+                    {ind.solutions}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Why choose + CTA                                                 */
+/* ------------------------------------------------------------------ */
+
+function WhyChoose() {
+  return (
+    <section className="py-16 sm:py-24 bg-white border-y border-black/10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+        <SectionHead eyebrow={whyChooseAbout.eyebrow} title={whyChooseAbout.headline} intro={whyChooseAbout.intro} />
+
+        <div>
+          <Reveal>
+            <p className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#111111]/45 mb-4">
+              Here is what we aim to bring to every project
+            </p>
+          </Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-black/10">
+            {whyChooseAbout.items.map((item, i) => (
+              <Reveal
+                key={item.number}
+                delay={(i % 3) * 100}
+                className="group py-7 border-b border-black/10"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="mt-1 w-7 h-7 rounded-full bg-[#F4F4F0] text-[#111111] flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-[#8FE63B]">
+                    <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-extrabold tracking-tight">{item.title}</h3>
+                    <p className="mt-1.5 text-sm text-[#555754] leading-relaxed">{item.description}</p>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* ============================================================== */}
-      {/* 8. INDUSTRIES WE SERVE (ALL 10 SECTORS INTERACTIVE MATRIX)     */}
-      {/* ============================================================== */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="rounded-[32px] bg-white border border-black/10 p-7 sm:p-12 shadow-sm space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-black/8">
-              <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#073B3C] mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#20A85A]" />
-                  <span>{industriesWeServe.eyebrow}</span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.05]">
-                  {industriesWeServe.headline}
-                </h2>
-              </div>
-              <div className="lg:col-span-6 space-y-2 text-xs sm:text-sm text-[#555754] leading-relaxed">
-                {industriesWeServe.introParagraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
+function FinalCta() {
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <Reveal className="relative rounded-[28px] sm:rounded-[40px] bg-[#121313] text-white p-6 sm:p-12 lg:p-16 border border-white/10 shadow-2xl overflow-hidden">
+          <div className="pointer-events-none absolute -top-32 -right-32 w-[460px] h-[460px] rounded-full bg-[#8FE63B]/15 blur-[110px]" />
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+            <div className="lg:col-span-7 space-y-6">
+              <Eyebrow dark>{aboutCta.eyebrow}</Eyebrow>
+              <h2 className="text-[clamp(2rem,5vw,3.75rem)] font-extrabold tracking-[-0.04em] leading-[1.02]">
+                {aboutCta.headline}
+              </h2>
+              <div className="space-y-3 text-sm sm:text-[15px] text-white/65 leading-relaxed max-w-xl">
+                {aboutCta.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
                 ))}
               </div>
+              <p className="text-lg sm:text-xl font-bold text-[#8FE63B] tracking-tight">{aboutCta.tagline}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-              {industriesWeServe.industries.map((ind) => {
-                const IconComp = INDUSTRY_ICONS[ind.name] || Globe;
-                const isSelected = activeIndustry === ind.name;
-                return (
-                  <div
-                    key={ind.name}
-                    onMouseEnter={() => setActiveIndustry(ind.name)}
-                    onClick={() => setActiveIndustry(ind.name)}
-                    className={`rounded-2xl p-4 sm:p-5 border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
-                      isSelected
-                        ? "bg-[#121313] text-white border-[#121313] shadow-lg -translate-y-0.5"
-                        : "bg-[#F4F4F0] hover:bg-[#EAEAE4] text-[#111111] border-black/6"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center ${
-                          isSelected
-                            ? "bg-[#8FE63B] text-[#111111]"
-                            : "bg-white text-[#111111]"
-                        }`}
-                      >
-                        <IconComp className="w-4 h-4" />
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold tracking-tight">
-                        {ind.name}
-                      </h3>
-                      <p
-                        className={`text-[11px] leading-relaxed mt-1.5 ${
-                          isSelected ? "text-white/75" : "text-[#555754]"
-                        }`}
-                      >
-                        {ind.solutions}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* 9. WHY CHOOSE GROWOORA? & FINAL CTA                            */}
-      {/* ============================================================== */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-          {/* Why Choose Growoora */}
-          <div className="space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#555754] mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
-                  <span>{whyChooseAbout.eyebrow}</span>
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04]">
-                  {whyChooseAbout.headline}
-                </h2>
-              </div>
-              <p className="lg:col-span-6 text-sm sm:text-base text-[#555754] leading-relaxed">
-                {whyChooseAbout.intro}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {whyChooseAbout.items.map((item) => (
-                <div
-                  key={item.number}
-                  className="rounded-2xl bg-white border border-black/8 p-6 space-y-2.5 shadow-2xs"
-                >
-                  <span className="text-xs font-mono font-bold text-[#20A85A]">
-                    {item.number}
-                  </span>
-                  <h3 className="text-lg font-bold tracking-tight text-[#111111]">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#555754] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Final Get in Touch Obsidian Card (Page 11) */}
-          <div
-            id="contact"
-            className="scroll-mt-24 rounded-[32px] sm:rounded-[40px] bg-[#121313] text-white p-8 sm:p-14 shadow-2xl border border-white/10"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-5">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono font-bold uppercase tracking-widest text-[#8FE63B]">
-                  {aboutCta.eyebrow}
-                </span>
-
-                <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.04]">
-                  {aboutCta.headline}
-                </h2>
-
-                <div className="space-y-3 text-sm sm:text-base text-white/75 leading-relaxed">
-                  {aboutCta.paragraphs.map((p, idx) => (
-                    <p key={idx}>{p}</p>
-                  ))}
-                </div>
-
-                <p className="font-serif italic text-xl sm:text-2xl text-[#8FE63B]">
-                  {aboutCta.tagline}
-                </p>
-              </div>
-
-              <div className="lg:col-span-5 rounded-[26px] bg-white/[0.06] border border-white/12 p-6 sm:p-8 space-y-4">
-                <h3 className="text-lg font-bold tracking-tight">
-                  {aboutCta.subCta}
-                </h3>
-
+            <div className="lg:col-span-5 space-y-3">
+              <p className="text-xl sm:text-2xl font-extrabold tracking-tight mb-5">{aboutCta.subCta}</p>
+              <CtaPill href="/contact">Get in Touch</CtaPill>
+              <div className="pt-4 grid grid-cols-1 gap-2">
                 <a
                   href={`mailto:${growooraContact.email}`}
-                  className="flex items-center justify-between p-4 rounded-2xl bg-[#121313] border border-white/10 hover:border-[#8FE63B] transition-colors"
+                  className="group flex items-center gap-3 rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3.5 hover:border-[#8FE63B]/60 transition-colors min-w-0"
                 >
-                  <div className="flex items-center gap-3">
-                    <Mail className="w-4 h-4 text-[#8FE63B]" />
-                    <span className="text-xs sm:text-sm font-bold">
-                      {growooraContact.email}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-white/60" />
+                  <Mail className="w-4 h-4 text-[#8FE63B] shrink-0" />
+                  <span className="text-sm font-semibold truncate">{growooraContact.email}</span>
+                  <ArrowUpRight className="w-4 h-4 ml-auto text-white/40 shrink-0 transition-transform group-hover:rotate-45" />
                 </a>
-
                 <a
                   href={growooraContact.phoneHref}
-                  className="flex items-center justify-between p-4 rounded-2xl bg-[#121313] border border-white/10 hover:border-[#8FE63B] transition-colors"
+                  className="group flex items-center gap-3 rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3.5 hover:border-[#8FE63B]/60 transition-colors"
                 >
-                  <div className="flex items-center gap-3">
-                    <Phone className="w-4 h-4 text-[#8FE63B]" />
-                    <span className="text-xs sm:text-sm font-bold font-mono">
-                      {growooraContact.phone}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-white/60" />
-                </a>
-
-                <a
-                  href={`mailto:${growooraContact.email}?subject=Start%20a%20Project%20-%20Growoora`}
-                  className="w-full inline-flex items-center justify-between px-5 py-3.5 rounded-full bg-[#8FE63B] hover:bg-[#7CD829] text-[#111111] text-xs sm:text-sm font-bold transition-all shadow-md"
-                >
-                  <span>Get in Touch</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <Phone className="w-4 h-4 text-[#8FE63B] shrink-0" />
+                  <span className="text-sm font-semibold font-mono">{growooraContact.phone}</span>
+                  <ArrowUpRight className="w-4 h-4 ml-auto text-white/40 shrink-0 transition-transform group-hover:rotate-45" />
                 </a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+export default function AboutPageClient() {
+  return (
+    // overflow-x-clip (not overflow-hidden) so the sticky panel in "What we do" works.
+    <div className="bg-[#F4F4F0] text-[#111111] min-h-screen overflow-x-clip">
+      <Hero />
+      <IntroBand />
+      <WhoWeAre />
+      <OurStory />
+      <WhatWeDo />
+      <MissionVision />
+      <CoreValues />
+      <Approach />
+      <Industries />
+      <WhyChoose />
+      <FinalCta />
     </div>
   );
 }
