@@ -1,13 +1,16 @@
 import React from "react";
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import WorkPageClient from "@/components/work/WorkPageClient";
 
-export const metadata = {
-  title: "Our Work — Growoora",
+export const metadata = pageMetadata({
+  title: "Our Work & Case Studies | Growoora",
   description:
-    "Real projects by Growoora: Instagram marketing for Daily Iconic and Aer Drone Films, the dailyiconic.com streetwear store, the Printigo billing app on Google Play, and AI product marketing.",
-};
+    "Real projects by Growoora: the Printigo billing app on Google Play, the dailyiconic.com streetwear store, and Instagram marketing for Daily Iconic and Aer Drone Films.",
+  path: "/work",
+  keywords: ["portfolio", "case studies", "Printigo", "ICONIC CLOTHS"],
+});
 
 export default function WorkPage() {
   return (

@@ -1,79 +1,59 @@
-"use client";
+import React from "react";
+import HomePageClient from "@/components/home/HomePageClient";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { growooraContact } from "@/data/services";
 
-import React, { useState, useEffect } from "react";
-import LoadingScreen from "@/components/common/LoadingScreen";
-import Navbar from "@/components/common/Navbar";
-import HomeHeroSection from "@/components/home/HomeHeroSection";
-import HomeWorkFolderSection from "@/components/home/HomeWorkFolderSection";
-import HomeServicesRowSection from "@/components/home/HomeServicesRowSection";
-import HomeProcessJourneySection from "@/components/home/HomeProcessJourneySection";
-import HomeStudioAboutSection from "@/components/home/HomeStudioAboutSection";
-import HomeTestimonialsCard from "@/components/home/HomeTestimonialsCard";
-import HomePostLaunchSection from "@/components/home/HomePostLaunchSection";
-import HomeFaqSplitSection from "@/components/home/HomeFaqSplitSection";
-import HomeFinalCtaSection from "@/components/home/HomeFinalCtaSection";
-import Footer from "@/components/common/Footer";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+export const metadata = pageMetadata({
+  title: "Growoora | IT & Digital Marketing Agency – Build, Rank, Grow",
+  description:
+    "Growoora builds websites, apps and AI tools, then markets them with SEO, ads and social media. One team for technology and growth. Get a free growth plan.",
+  path: "/",
+});
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+// Tells Google who Growoora is (name, site, contact, services).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      image: `${SITE_URL}/og-image.png`,
+      description:
+        "IT and digital marketing agency: website and app development, SEO and AI search optimization, Google and Meta ads, social media marketing and AI automation.",
+      email: growooraContact.email,
+      telephone: growooraContact.phone,
+      knowsAbout: [
+        "Web development",
+        "Mobile app development",
+        "SEO",
+        "AI search optimization",
+        "Google Ads",
+        "Meta Ads",
+        "Social media marketing",
+        "AI automation",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
-export default function Home() {
-  const [loadingComplete, setLoadingComplete] = useState(false);
-
-  // Initialize smooth scroll using Lenis & synchronize with GSAP ScrollTrigger
-  useEffect(() => {
-    if (!loadingComplete) return;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const updateRaf = (time) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateRaf);
-    gsap.ticker.lagSmoothing(0);
-
-    const refreshTimer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 250);
-
-    return () => {
-      clearTimeout(refreshTimer);
-      gsap.ticker.remove(updateRaf);
-      lenis.destroy();
-    };
-  }, [loadingComplete]);
-
+export default function HomePage() {
   return (
     <>
-      <LoadingScreen onComplete={() => setLoadingComplete(true)} />
-
-      <div className="relative flex flex-col min-h-screen bg-[#F4F4F0]">
-        <Navbar />
-        <main className="flex-1">
-          <HomeHeroSection ready={loadingComplete} />
-          <HomeWorkFolderSection />
-          <HomeServicesRowSection />
-          <HomeProcessJourneySection />
-          <HomeStudioAboutSection />
-          <HomeTestimonialsCard />
-          <HomePostLaunchSection />
-          <HomeFaqSplitSection />
-          <HomeFinalCtaSection />
-        </main>
-        <Footer />
-      </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <HomePageClient />
     </>
   );
 }

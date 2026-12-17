@@ -1,29 +1,22 @@
 import "./globals.css";
 import CustomCursor from "@/components/common/CustomCursor";
+import { SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: "Growoora | IT & Digital Marketing Agency – Build, Rank, Grow",
   description:
-    "Growoora builds websites, apps and AI tools, then markets them with SEO, ads and social media. One team for technology and growth. Get a free growth plan.",
-  keywords: [
-    "IT and digital marketing agency",
-    "web development company",
-    "SEO services",
-    "PPC management",
-    "social media marketing",
-    "app development",
-    "AI automation",
-    "GEO / AI search optimization",
-  ],
+    "Growoora builds websites, apps and AI tools, then markets them with SEO, ads and social media. One team for technology and growth.",
+  keywords: SITE_KEYWORDS,
   authors: [{ name: "Growoora Team" }],
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Growoora | IT & Digital Marketing Agency – Build, Rank, Grow",
-    description: "We build your digital business. Then we grow it.",
-    url: "https://growoora.com",
-    siteName: "Growoora",
-    locale: "en_US",
     type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {

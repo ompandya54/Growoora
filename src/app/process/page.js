@@ -1,13 +1,16 @@
 import React from "react";
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import ProcessPageClient from "@/components/process/ProcessPageClient";
 
-export const metadata = {
-  title: "Our Process — Growoora",
+export const metadata = pageMetadata({
+  title: "Our Process: From Idea to Launch and Growth | Growoora",
   description:
-    "From discovery to launch and beyond: walk through Growoora's six-phase process for building websites, apps, software and AI solutions.",
-};
+    "See how Growoora works in six phases: discover, strategy, design, development, testing and launch, then support and growth for websites, apps and AI.",
+  path: "/process",
+  keywords: ["web development process", "app development process"],
+});
 
 export default function ProcessPage() {
   return (

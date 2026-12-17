@@ -1,13 +1,16 @@
 import React from "react";
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import ServicesHubClient from "@/components/services/ServicesHubClient";
 
-export const metadata = {
-  title: "Services — Growoora | Software, Web, App, UI/UX, AI, Cloud & Marketing",
+export const metadata = pageMetadata({
+  title: "Web, App, SEO, Marketing & AI Services | Growoora",
   description:
-    "Explore Growoora's complete suite of digital services: Custom Software, SaaS, ERP/CRM, Web & E-commerce, Android/iOS/Flutter Apps, UI/UX Design, AI & ML, Cloud & DevOps, and Digital Marketing.",
-};
+    "Custom software, websites and e-commerce, Android, iOS and Flutter apps, UI/UX design, AI and machine learning, cloud and DevOps, and digital marketing from one team.",
+  path: "/services",
+  keywords: ["IT services", "digital marketing services"],
+});
 
 export default function ServicesPage() {
   return (

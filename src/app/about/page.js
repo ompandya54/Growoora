@@ -1,13 +1,16 @@
 import React from "react";
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import AboutPageClient from "@/components/about/AboutPageClient";
 
-export const metadata = {
-  title: "About Growoora — Building Digital Solutions. Creating Opportunities. Growing Together.",
+export const metadata = pageMetadata({
+  title: "About Growoora | IT & Digital Marketing Agency, India",
   description:
-    "Learn about Growoora: our story (Start. Develop. Evolve.), mission, vision, core values, 8 digital capabilities, 6-step approach, and the 10 industries we serve.",
-};
+    "Meet Growoora, an IT and digital marketing team that builds websites, apps, software and AI tools, then helps them grow. Our story, mission, values and approach.",
+  path: "/about",
+  keywords: ["about Growoora", "digital agency India"],
+});
 
 export default function AboutPage() {
   return (

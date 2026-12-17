@@ -6,6 +6,7 @@ import Footer from "@/components/common/Footer";
 import ServicePillarShowcase from "@/components/services/ServicePillarShowcase";
 import { ServicesContactBlock } from "@/components/services/ServicesExtras";
 import { servicesData } from "@/data/services";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
@@ -24,10 +25,12 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  return {
-    title: `${service.title} — Growoora Services`,
+  return pageMetadata({
+    title: `${service.title} Services | Growoora`,
     description: service.subtitle,
-  };
+    path: `/services/${service.slug}`,
+    keywords: [service.title.toLowerCase(), `${service.title.toLowerCase()} company`],
+  });
 }
 
 export default async function ServiceDetailPage({ params }) {
