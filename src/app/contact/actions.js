@@ -7,6 +7,9 @@ import {
   MESSAGE_MAX,
   validateContact,
 } from "@/data/contact";
+import { isDbConfigured } from "@/lib/db";
+import { createInquiry } from "@/lib/inquiries";
+
 const MIN_FILL_MS = 3000; // Faster than this is almost certainly a bot.
 
 function clean(value, max) {
@@ -43,10 +46,11 @@ export async function submitContact(_prevState, formData) {
   }
 
   const ref = makeRef();
-  try {
-    await deliver(data, ref);
-  } catch (err) {
-    console.error("[contact] delivery failed:", err);
+
+  // Save to the admin inbox and email at the same time. The brief counts as
+  // received if either worked, so an email outage never loses a lead.
+  const [saved, emailed] = await Promise.all([save(data, ref), deliver(data, ref)]);
+  if (!saved && !emailed) {
     return {
       status: "error",
       errors: {},
@@ -59,10 +63,32 @@ export async function submitContact(_prevState, formData) {
 }
 
 function makeRef() {
-  return `GRW-${Date.now().toString(36).slice(-5).toUpperCase()}`;
+  const rand = Math.random().toString(36).slice(2, 4).toUpperCase();
+  return `GRW-${Date.now().toString(36).slice(-5).toUpperCase()}${rand}`;
 }
 
+async function save(data, ref) {
+  if (!isDbConfigured()) return false;
+  try {
+    await createInquiry({ ...data, ref });
+    return true;
+  } catch (err) {
+    console.error("[contact] saving to database failed:", err);
+    return false;
+  }
+}
+
+// Emails the brief through Resend when it is configured. Returns true if sent.
 async function deliver(data, ref) {
+  try {
+    return await sendEmail(data, ref);
+  } catch (err) {
+    console.error("[contact] email failed:", err);
+    return false;
+  }
+}
+
+async function sendEmail(data, ref) {
   const text = [
     `New project brief ${ref}`,
     "",
@@ -75,18 +101,20 @@ async function deliver(data, ref) {
     `Timeline: ${data.timeline || "-"}`,
     "",
     data.message,
+    "",
+    "Open in admin: https://www.growoora.com/admin",
   ].join("\n");
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
 
   if (!apiKey || !to) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("RESEND_API_KEY / CONTACT_TO_EMAIL are not set");
+    if (process.env.NODE_ENV !== "production") {
+      // Local development without email: log it so the brief is still visible.
+      console.info(`[contact] (dev, not emailed)\n${text}`);
+      return !isDbConfigured();
     }
-    // Local development: no email service configured, so just log it.
-    console.info(`[contact] (dev, not emailed)\n${text}`);
-    return;
+    return false;
   }
 
   const res = await fetch("https://api.resend.com/emails", {
@@ -107,4 +135,5 @@ async function deliver(data, ref) {
   if (!res.ok) {
     throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
   }
+  return true;
 }

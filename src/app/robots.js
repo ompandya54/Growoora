@@ -17,11 +17,14 @@ const AI_CRAWLERS = [
   "Applebot-Extended",
 ];
 
+// The admin inbox is private (it is also noindex and password protected).
+const PRIVATE = ["/admin"];
+
 export default function robots() {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" })),
+      { userAgent: "*", allow: "/", disallow: PRIVATE },
+      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/", disallow: PRIVATE })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
