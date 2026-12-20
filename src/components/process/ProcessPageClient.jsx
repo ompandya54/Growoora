@@ -10,11 +10,11 @@ import Reveal from "@/components/common/Reveal";
 import useMagnetic from "@/components/common/useMagnetic";
 
 // three.js only runs in the browser.
-const ProcessJourneyScene = dynamic(() => import("./ProcessJourneyScene"), {
+const ProcessBallScene = dynamic(() => import("./ProcessBallScene"), {
   ssr: false,
   loading: () => (
     <div className="absolute inset-0 flex items-center justify-center">
-      <span className="w-8 h-8 rounded-full border-2 border-[#8FE63B] border-t-transparent animate-spin" />
+      <span className="w-8 h-8 rounded-full border-2 border-[#FF4F9A] border-t-transparent animate-spin" />
     </div>
   ),
 });
@@ -96,12 +96,12 @@ function Journey() {
   const Icon = step > 0 ? STEP_ICONS[step - 1] : null;
 
   return (
-    <section ref={trackRef} className="relative bg-[#0D0E0E] text-white" style={{ height: `${TRACK_VH}vh` }}>
+    <section ref={trackRef} className="relative bg-[#FDE9F0] text-[#2B2530]" style={{ height: `${TRACK_VH}vh` }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <ProcessJourneyScene stateRef={sceneState} />
+        <ProcessBallScene stateRef={sceneState} />
 
         {/* Soft vignettes so text stays readable over the 3D */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(13,14,14,0.85)_0%,rgba(13,14,14,0.35)_38%,transparent_60%)] max-lg:bg-[linear-gradient(0deg,rgba(13,14,14,0.92)_0%,rgba(13,14,14,0.55)_38%,transparent_62%)]" />
+        <div className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${step === 0 ? "max-lg:opacity-0" : ""} bg-[linear-gradient(90deg,rgba(253,233,240,0.92)_0%,rgba(253,233,240,0.55)_34%,transparent_56%)] max-lg:bg-[linear-gradient(0deg,rgba(253,233,240,0.95)_0%,rgba(253,233,240,0.6)_34%,transparent_58%)]`} />
 
         <div className="absolute inset-0 max-w-6xl mx-auto px-4 sm:px-6">
           {/* Intro (keyframe 0) */}
@@ -110,8 +110,8 @@ function Journey() {
               step === 0 ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6 pointer-events-none lg:-translate-y-[60%]"
             }`}
           >
-            <span className="contact-rise inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#8FE63B] backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#8FE63B] animate-pulse" />
+            <span className="contact-rise inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/70 border border-[#FF4F9A]/25 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#E11D74] backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#FF4F9A] animate-pulse" />
               {aboutApproach.eyebrow}
             </span>
             <h1 className="mt-6 text-[clamp(2.3rem,5.6vw,4.6rem)] font-extrabold tracking-[-0.045em] leading-[1.02]">
@@ -121,12 +121,12 @@ function Journey() {
                 </span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="contact-word text-[#8FE63B]" style={{ animationDelay: "0.22s" }}>
+                <span className="contact-word text-[#E11D74]" style={{ animationDelay: "0.22s" }}>
                   From Concept to Completion
                 </span>
               </span>
             </h1>
-            <div className="contact-rise mt-6 space-y-3 max-w-lg text-[15px] sm:text-base text-white/70 leading-relaxed" style={{ animationDelay: "0.45s" }}>
+            <div className="contact-rise mt-6 space-y-3 max-w-lg text-[15px] sm:text-base text-[#2B2530]/70 leading-relaxed" style={{ animationDelay: "0.45s" }}>
               {aboutApproach.intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -134,13 +134,13 @@ function Journey() {
             <button
               type="button"
               onClick={() => goTo(1)}
-              className="contact-rise mt-8 inline-flex items-center gap-3 text-sm font-semibold text-white/80 hover:text-[#8FE63B] transition-colors cursor-pointer"
+              className="contact-rise mt-8 inline-flex items-center gap-3 text-left text-sm font-semibold text-[#2B2530]/80 hover:text-[#E11D74] transition-colors cursor-pointer"
               style={{ animationDelay: "0.65s" }}
             >
-              <span className="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center">
+              <span className="w-10 h-10 rounded-full border border-[#2B2530]/20 bg-white/60 flex items-center justify-center">
                 <ChevronDown className="w-4 h-4 animate-bounce" />
               </span>
-              Scroll to walk through all six phases
+              Scroll and follow the ball through all six phases
             </button>
           </div>
 
@@ -150,23 +150,23 @@ function Journey() {
               key={step}
               className="absolute left-4 right-4 bottom-6 sm:left-6 sm:right-auto sm:bottom-10 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 sm:w-[min(440px,calc(100%-3rem))]"
             >
-              <div className="rounded-[24px] bg-[#0D0E0E]/75 backdrop-blur-xl border border-white/10 p-5 sm:p-7 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+              <div className="rounded-[24px] bg-white/80 backdrop-blur-xl border border-[#2B2530]/8 p-5 sm:p-7 shadow-[0_30px_80px_rgba(225,29,116,0.14)]">
                 <div className="about-swap flex items-center justify-between">
-                  <span className="w-11 h-11 rounded-2xl bg-[#8FE63B] text-[#111111] flex items-center justify-center">
+                  <span className="w-11 h-11 rounded-2xl bg-[#FF4F9A] text-white flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-white/45">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#2B2530]/45">
                     Phase {current.number} / 0{STEPS.length}
                   </span>
                 </div>
                 <h2 className="about-swap mt-5 text-2xl sm:text-[2rem] font-extrabold tracking-[-0.03em] leading-[1.08]" style={{ animationDelay: "60ms" }}>
                   {current.title}
                 </h2>
-                <p className="about-swap mt-3 text-[15px] font-semibold text-[#8FE63B]" style={{ animationDelay: "120ms" }}>
+                <p className="about-swap mt-3 text-[15px] font-semibold text-[#E11D74]" style={{ animationDelay: "120ms" }}>
                   {current.paragraphs[0]}
                 </p>
                 {current.paragraphs.slice(1).map((p) => (
-                  <p key={p} className="about-swap mt-2 text-sm text-white/65 leading-relaxed" style={{ animationDelay: "180ms" }}>
+                  <p key={p} className="about-swap mt-2 text-sm text-[#2B2530]/65 leading-relaxed" style={{ animationDelay: "180ms" }}>
                     {p}
                   </p>
                 ))}
@@ -175,7 +175,7 @@ function Journey() {
                     <span
                       key={s.number}
                       className={`h-1 rounded-full transition-all duration-500 ${
-                        i + 1 === step ? "w-8 bg-[#8FE63B]" : i + 1 < step ? "w-3 bg-[#8FE63B]/50" : "w-3 bg-white/15"
+                        i + 1 === step ? "w-8 bg-[#FF4F9A]" : i + 1 < step ? "w-3 bg-[#FF4F9A]/45" : "w-3 bg-[#2B2530]/12"
                       }`}
                     />
                   ))}
@@ -197,7 +197,7 @@ function Journey() {
                   type="button"
                   onClick={() => goTo(i + 1)}
                   className={`group flex items-center justify-end gap-3 py-1.5 text-right cursor-pointer transition-colors ${
-                    active ? "text-white" : "text-white/40 hover:text-white/80"
+                    active ? "text-[#2B2530]" : "text-[#2B2530]/40 hover:text-[#2B2530]/80"
                   }`}
                 >
                   <span
@@ -210,10 +210,10 @@ function Journey() {
                   <span
                     className={`w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-mono font-bold border transition-all duration-500 ${
                       active
-                        ? "bg-[#8FE63B] border-[#8FE63B] text-[#111111] scale-110"
+                        ? "bg-[#FF4F9A] border-[#FF4F9A] text-white scale-110"
                         : step > i + 1
-                          ? "border-[#8FE63B]/50 text-[#8FE63B]"
-                          : "border-white/20"
+                          ? "border-[#FF4F9A]/50 text-[#E11D74] bg-white/60"
+                          : "border-[#2B2530]/20 bg-white/50"
                     }`}
                   >
                     {s.number}
@@ -225,8 +225,8 @@ function Journey() {
         </div>
 
         {/* Overall progress */}
-        <div className="absolute left-0 right-0 bottom-0 h-1 bg-white/10">
-          <div ref={barRef} className="h-full bg-[#8FE63B] origin-left" style={{ transform: "scaleX(0)" }} />
+        <div className="absolute left-0 right-0 bottom-0 h-1 bg-[#2B2530]/10">
+          <div ref={barRef} className="h-full bg-[#FF4F9A] origin-left" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>
     </section>
