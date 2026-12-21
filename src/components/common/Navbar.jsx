@@ -41,15 +41,40 @@ function MagneticCta() {
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [isOverHero, setIsOverHero] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const isServicesActive = pathname?.startsWith("/services");
+  const isAboutActive = pathname?.startsWith("/about");
+  const isHomeActive = pathname === "/";
+  const isContactActive = pathname?.startsWith("/contact");
+  const isProcessActive = pathname?.startsWith("/process");
+  const isWorkActive = pathname?.startsWith("/work");
+
   useEffect(() => {
-    const handleScroll = () => {
+    const checkHeroOverlap = () => {
       setScrolled(window.scrollY > 24);
+      const heroEl = document.getElementById("hero-stage");
+      if (!heroEl) {
+        setIsOverHero(false);
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      // Keep blurred transparent styling while the navbar overlaps the hero stage
+      setIsOverHero(rect.bottom > 86 && rect.top < 120);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    const rafId = requestAnimationFrame(checkHeroOverlap);
+    window.addEventListener("scroll", checkHeroOverlap, { passive: true });
+    window.addEventListener("resize", checkHeroOverlap, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", checkHeroOverlap);
+      window.removeEventListener("resize", checkHeroOverlap);
+    };
+  }, [pathname]);
+
+  const heroGlass = isHomeActive && isOverHero;
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -60,22 +85,17 @@ export default function Navbar() {
     { name: "Contact", href: "/contact" },
   ];
 
-  const isServicesActive = pathname?.startsWith("/services");
-  const isAboutActive = pathname?.startsWith("/about");
-  const isHomeActive = pathname === "/";
-  const isContactActive = pathname?.startsWith("/contact");
-  const isProcessActive = pathname?.startsWith("/process");
-  const isWorkActive = pathname?.startsWith("/work");
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-5 px-3 sm:px-4 transition-all duration-300 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-5 px-3 sm:px-4 transition-all duration-500 pointer-events-none">
       {/* Centered Floating Capsule Navbar */}
       <div className="w-full max-w-md md:max-w-fit mx-auto pointer-events-auto">
         <div
-          className={`flex items-center justify-between md:justify-start gap-2 sm:gap-3 rounded-full bg-white/92 backdrop-blur-xl border border-black/10 px-2 py-1.5 transition-shadow duration-300 ${
-            scrolled
-              ? "shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
-              : "shadow-[0_6px_20px_rgba(0,0,0,0.06)]"
+          className={`flex items-center justify-between md:justify-start gap-2 sm:gap-3 rounded-full border px-2 py-1.5 transition-all duration-500 ease-out ${
+            heroGlass
+              ? "bg-white/12 backdrop-blur-md border-white/22 shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+              : scrolled
+              ? "bg-white/92 backdrop-blur-xl border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+              : "bg-white/92 backdrop-blur-xl border-black/10 shadow-[0_6px_20px_rgba(0,0,0,0.06)]"
           }`}
         >
           {/* Left Circular Brand Badge + Mobile Brand Wordmark */}
@@ -84,14 +104,24 @@ export default function Navbar() {
             aria-label="Growoora Home"
             className="flex items-center gap-2.5 shrink-0 group"
           >
-            <span className="w-9 h-9 rounded-full bg-[#111111] flex items-center justify-center group-hover:scale-105 transition-transform">
+            <span
+              className={`w-9 h-9 rounded-full flex items-center justify-center group-hover:scale-105 transition-all duration-500 ${
+                heroGlass
+                  ? "bg-white/16 border border-white/25"
+                  : "bg-[#111111]"
+              }`}
+            >
               <GrowooraLogo
                 className="w-5 h-5"
                 showText={false}
                 strokeColor="#FFFFFF"
               />
             </span>
-            <span className="md:hidden text-xs font-extrabold tracking-[0.16em] text-[#111111] uppercase">
+            <span
+              className={`md:hidden text-xs font-extrabold tracking-[0.16em] uppercase transition-colors duration-500 ${
+                heroGlass ? "text-white" : "text-[#111111]"
+              }`}
+            >
               GROWOORA
             </span>
           </Link>
@@ -111,8 +141,12 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-xs sm:text-[13px] font-semibold px-3.5 py-1.5 rounded-full transition-all duration-200 ${
-                    active
+                  className={`text-xs sm:text-[13px] font-semibold px-3.5 py-1.5 rounded-full transition-all duration-300 ${
+                    heroGlass
+                      ? active
+                        ? "bg-white/22 text-white border border-white/30 backdrop-blur-sm shadow-xs"
+                        : "text-white/85 hover:text-white hover:bg-white/12"
+                      : active
                       ? "bg-[#111111] text-white shadow-xs"
                       : "text-[#111111]/75 hover:text-[#111111] hover:bg-black/5"
                   }`}
@@ -128,7 +162,11 @@ export default function Navbar() {
             <Link
               href="/services"
               aria-label="Explore Services"
-              className="w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center hover:bg-black/80 transition-colors"
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${
+                heroGlass
+                  ? "bg-white/16 text-white border border-white/25 hover:bg-white/25"
+                  : "bg-[#111111] text-white hover:bg-black/80"
+              }`}
               title="All Services"
             >
               <Globe className="w-3.5 h-3.5" />
@@ -152,7 +190,11 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
-              className="w-9 h-9 rounded-full bg-[#F4F4F0] text-[#111111] hover:bg-black/10 transition-colors flex items-center justify-center"
+              className={`w-9 h-9 rounded-full transition-all duration-500 flex items-center justify-center ${
+                heroGlass
+                  ? "bg-white/16 text-white border border-white/25 hover:bg-white/25"
+                  : "bg-[#F4F4F0] text-[#111111] hover:bg-black/10"
+              }`}
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" />
@@ -166,7 +208,13 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto md:hidden mt-2.5 max-w-md mx-auto rounded-[28px] bg-white/95 backdrop-blur-xl border border-black/10 p-5 shadow-2xl">
+        <div
+          className={`pointer-events-auto md:hidden mt-2.5 max-w-md mx-auto rounded-[28px] backdrop-blur-xl border p-5 shadow-2xl transition-colors duration-300 ${
+            heroGlass
+              ? "bg-[#07101B]/85 border-white/20 text-white"
+              : "bg-white/95 border-black/10 text-[#111111]"
+          }`}
+        >
           <div className="flex flex-col gap-1.5 text-center">
             {navLinks.map((link) => {
               const active =
@@ -182,7 +230,11 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-sm font-bold py-2.5 rounded-full transition-colors ${
-                    active
+                    heroGlass
+                      ? active
+                        ? "bg-white/20 text-white border border-white/25"
+                        : "text-white/85 hover:bg-white/10"
+                      : active
                       ? "bg-[#111111] text-white"
                       : "text-[#111111] hover:bg-[#F4F4F0]"
                   }`}
