@@ -101,17 +101,15 @@ export default function HomeHeroSection({ ready = true }) {
           fill
           priority
           sizes="100vw"
-          className={`object-cover object-[45%_40%] sm:object-center transition-transform duration-1000 ease-out ${
-            ready ? "scale-100" : "scale-105"
-          }`}
+          className={`object-cover object-[45%_40%] sm:object-center transition-transform duration-1000 ease-out ${ready ? "scale-100" : "scale-105"
+            }`}
         />
 
         {/* Lower-Left Editorial Lockup directly over Hero image */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-20 sm:pb-28 lg:pb-[14vh]">
           <div
-            className={`max-w-[560px] text-left transition-all duration-700 ${
-              ready ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`max-w-[560px] text-left transition-all duration-700 ${ready ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             <h1 className="text-[clamp(1.85rem,3.65vw,3.2rem)] font-bold tracking-[-0.03em] leading-[1.12] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
               We can give a{" "}

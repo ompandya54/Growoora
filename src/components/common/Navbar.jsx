@@ -107,14 +107,14 @@ export default function Navbar() {
             <span
               className={`w-9 h-9 rounded-full flex items-center justify-center group-hover:scale-105 transition-all duration-500 ${
                 heroGlass
-                  ? "bg-white/12 border border-white/25"
-                  : "bg-[#111111]"
+                  ? "bg-white shadow-[0_4px_14px_rgba(0,0,0,0.22)]"
+                  : "bg-[#F4F4F0] border border-black/10 shadow-2xs"
               }`}
             >
               <GrowooraLogo
                 className="w-6 h-6"
                 showText={false}
-                strokeColor="#FFFFFF"
+                strokeColor="#131D1A"
               />
             </span>
             <span
