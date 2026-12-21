@@ -92,7 +92,7 @@ export default function Navbar() {
         <div
           className={`flex items-center justify-between md:justify-start gap-2 sm:gap-3 rounded-full border px-2 py-1.5 transition-all duration-500 ease-out ${
             heroGlass
-              ? "bg-white/12 backdrop-blur-md border-white/22 shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+              ? "bg-[#06101B]/45 backdrop-blur-xl border-white/20 shadow-[0_12px_36px_rgba(0,0,0,0.32)]"
               : scrolled
               ? "bg-white/92 backdrop-blur-xl border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
               : "bg-white/92 backdrop-blur-xl border-black/10 shadow-[0_6px_20px_rgba(0,0,0,0.06)]"
@@ -107,12 +107,12 @@ export default function Navbar() {
             <span
               className={`w-9 h-9 rounded-full flex items-center justify-center group-hover:scale-105 transition-all duration-500 ${
                 heroGlass
-                  ? "bg-white/16 border border-white/25"
+                  ? "bg-white/12 border border-white/25"
                   : "bg-[#111111]"
               }`}
             >
               <GrowooraLogo
-                className="w-5 h-5"
+                className="w-6 h-6"
                 showText={false}
                 strokeColor="#FFFFFF"
               />
@@ -144,7 +144,7 @@ export default function Navbar() {
                   className={`text-xs sm:text-[13px] font-semibold px-3.5 py-1.5 rounded-full transition-all duration-300 ${
                     heroGlass
                       ? active
-                        ? "bg-white/22 text-white border border-white/30 backdrop-blur-sm shadow-xs"
+                        ? "bg-white text-[#111111] font-bold shadow-[0_4px_14px_rgba(0,0,0,0.22)]"
                         : "text-white/85 hover:text-white hover:bg-white/12"
                       : active
                       ? "bg-[#111111] text-white shadow-xs"
@@ -232,7 +232,7 @@ export default function Navbar() {
                   className={`text-sm font-bold py-2.5 rounded-full transition-colors ${
                     heroGlass
                       ? active
-                        ? "bg-white/20 text-white border border-white/25"
+                        ? "bg-white text-[#111111] shadow-sm"
                         : "text-white/85 hover:bg-white/10"
                       : active
                       ? "bg-[#111111] text-white"
