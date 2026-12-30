@@ -13,7 +13,23 @@ export const projectsData = [
     tech: ["Android", "Bluetooth ESC/POS", "Firebase", "Google Drive Backup"],
     accent: "#8FE63B",
     bgGradient: "from-lime-500/10 via-emerald-500/5 to-transparent",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop",
+    image: "/images/printigo/printigo-billing-app.webp",
+    link: {
+      label: "Get it on Google Play",
+      href: "https://play.google.com/store/apps/details?id=com.growoora.printigo",
+    },
+    // Play Store screenshots (1080x1920, served as 720px WebP). The first
+    // three are fanned on the home card; the modal shows all in a slider.
+    gallery: [
+      { src: "/images/printigo/printigo-billing-app.webp", alt: "Printigo billing app: print bills, grow your business" },
+      { src: "/images/printigo/manage-products.webp", alt: "Printigo: manage products and menu items" },
+      { src: "/images/printigo/bill-designer.webp", alt: "Printigo: customise your thermal bill design" },
+      { src: "/images/printigo/home-dashboard.webp", alt: "Printigo home dashboard with quick access settings" },
+      { src: "/images/printigo/business-setup.webp", alt: "Printigo: set up your store profile" },
+      { src: "/images/printigo/credit-dues-khata.webp", alt: "Printigo Khata: track customer credit and dues" },
+      { src: "/images/printigo/bluetooth-printer-setup.webp", alt: "Printigo: wireless Bluetooth printer setup" },
+      { src: "/images/printigo/payment-bill-records.webp", alt: "Printigo: payment and bill records summary" },
+    ],
   },
   {
     id: "02",
@@ -28,6 +44,7 @@ export const projectsData = [
     accent: "#20A85A",
     bgGradient: "from-emerald-500/10 via-teal-500/5 to-transparent",
     image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1200&auto=format&fit=crop",
+    link: { label: "Visit dailyiconic.com", href: "https://dailyiconic.com" },
   },
   {
     id: "03",
