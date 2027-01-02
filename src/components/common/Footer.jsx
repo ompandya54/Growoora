@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import GrowooraLogo from "./GrowooraLogo";
+import { SOCIAL_PROFILES } from "@/lib/seo";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 // 5x7 dot-matrix bitmap font for lowercase "growoora" (Matching Video 01:07 - 01:10)
@@ -154,7 +155,7 @@ export default function Footer() {
               Growoora Gandhinagar
             </Link>
             <a
-              href="https://instagram.com/growoora.info"
+              href={SOCIAL_PROFILES.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/80 hover:text-[#8FE63B] transition-colors"
@@ -162,7 +163,7 @@ export default function Footer() {
               Instagram ↗
             </a>
             <a
-              href="https://www.linkedin.com/in/growoora-info/"
+              href={SOCIAL_PROFILES.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/80 hover:text-[#8FE63B] transition-colors"

@@ -24,6 +24,15 @@ export const BUSINESS = {
   areaServed: ["Gandhinagar", "Ahmedabad", "Gujarat", "India"],
 };
 
+// Official profiles. Used by the footer and by the Organization `sameAs`, which
+// tells Google these accounts belong to the same business as this site.
+// Add the Google Business Profile, Facebook, Play Store developer page etc.
+// here as they are created.
+export const SOCIAL_PROFILES = {
+  instagram: "https://www.instagram.com/growoora/",
+  linkedin: "https://www.linkedin.com/in/growoora-info/",
+};
+
 export const SITE_KEYWORDS = [
   "Growoora",
   "IT and digital marketing agency",
@@ -83,6 +92,7 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/icon.png`,
     image: `${SITE_URL}${OG_IMAGE.url}`,
     description: BUSINESS.description,
+    sameAs: Object.values(SOCIAL_PROFILES),
     email: BUSINESS.email,
     telephone: BUSINESS.phone,
     address: {
